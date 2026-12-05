@@ -47,6 +47,8 @@ public sealed class JobExecutionRequest
     public string? TrimStart { get; init; }
     public string? TrimEnd { get; init; }
     public PartitionSettings? Partition { get; init; }
+    public ImageCompressSettings? ImageCompress { get; init; }
+    public byte[]? PreRenderedImageBytes { get; init; }
 }
 
 /// <summary>
@@ -223,6 +225,10 @@ public sealed class JobQueue : IDisposable
             if (request.Partition != null)
             {
                 await ExecuteCustomPartitionAsync(batch, request, ct);
+            }
+            else if (request.ImageCompress != null)
+            {
+                await ExecuteImageCompressAsync(batch, request, ct);
             }
             else if (request.Action.Backend.Equals("builtin", StringComparison.OrdinalIgnoreCase))
             {
@@ -670,6 +676,57 @@ public sealed class JobQueue : IDisposable
             }
 
             batch.OutputPaths.Add(outDir);
+        }
+    }
+
+    private async Task ExecuteImageCompressAsync(JobBatch batch, JobExecutionRequest request, CancellationToken ct)
+    {
+        var magick = _locator.Resolve("magick")
+            ?? throw new InvalidOperationException(BackendLocator.GetMissingBackendHelp("magick"));
+
+        var cfg = request.ImageCompress!;
+        int total = request.InputPaths.Count;
+
+        for (int i = 0; i < total; i++)
+        {
+            ct.ThrowIfCancellationRequested();
+            string input = request.InputPaths[i];
+            string outExt = ImageCompressHelper.ResolveOutputExtension(input, cfg.OutputFormat);
+            string suffix = cfg.ScalePercent < 100
+                ? $"_q{cfg.Quality}_{cfg.ScalePercent}pct"
+                : $"_q{cfg.Quality}";
+
+            string outPath = OutputNaming.ResolveOutputPath(
+                input, suffix, outExt, _settings.OutputMode, _settings.CustomOutputFolder);
+
+            string targetDir = Path.GetDirectoryName(outPath) ?? Environment.CurrentDirectory;
+            if (!OutputNaming.IsDirectoryWritable(targetDir, out var err))
+                throw new IOException(err);
+
+            batch.StatusMessage = total > 1
+                ? $"Compressing ({i + 1}/{total}): {Path.GetFileName(input)}"
+                : $"Saving compressed image: {Path.GetFileName(outPath)}";
+            NotifyUpdate(batch);
+
+            // Fast path: single image already encoded in memory during live preview — write exact bytes!
+            if (total == 1 && request.PreRenderedImageBytes is { Length: > 0 } cachedBytes)
+            {
+                await File.WriteAllBytesAsync(outPath, cachedBytes, ct);
+            }
+            else if (cfg.TargetMaxKb.HasValue && cfg.TargetMaxKb.Value > 0)
+            {
+                var fit = await ImageCompressHelper.FindQualityForTargetKbAsync(magick, input, cfg.TargetMaxKb.Value, cfg, ct);
+                await File.WriteAllBytesAsync(outPath, fit.Bytes, ct);
+            }
+            else
+            {
+                var args = ImageCompressHelper.BuildMagickArguments(input, outPath, cfg, toStdout: false);
+                await RunSimpleProcessAsync(magick, args, ct);
+            }
+
+            batch.OutputPaths.Add(outPath);
+            batch.ProgressPercent = ((i + 1) * 100.0) / total;
+            NotifyUpdate(batch);
         }
     }
 

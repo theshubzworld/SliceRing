@@ -108,6 +108,10 @@ internal static class Program
         string? trimEnd = null;
         double? partitionSec = null;
         double partitionOverlap = 0;
+        int? imgQuality = null;
+        int imgScale = 100;
+        string imgFormat = "same";
+        int? imgTargetKb = null;
         var files = new List<string>();
 
         for (int i = 1; i < runArgs.Length; i++)
@@ -141,6 +145,37 @@ internal static class Program
                     return 1;
                 }
                 partitionOverlap = ov;
+            }
+            else if (runArgs[i] == "--quality" && i + 1 < runArgs.Length)
+            {
+                if (!int.TryParse(runArgs[++i], out int q) || q < 10 || q > 100)
+                {
+                    Console.Error.WriteLine("Error: --quality must be an integer between 10 and 100.");
+                    return 1;
+                }
+                imgQuality = q;
+            }
+            else if (runArgs[i] == "--scale" && i + 1 < runArgs.Length)
+            {
+                if (!int.TryParse(runArgs[++i], out int sc) || sc < 25 || sc > 100)
+                {
+                    Console.Error.WriteLine("Error: --scale must be an integer between 25 and 100.");
+                    return 1;
+                }
+                imgScale = sc;
+            }
+            else if (runArgs[i] == "--format" && i + 1 < runArgs.Length)
+            {
+                imgFormat = runArgs[++i].Trim().ToLowerInvariant();
+            }
+            else if (runArgs[i] == "--target-kb" && i + 1 < runArgs.Length)
+            {
+                if (!int.TryParse(runArgs[++i], out int tkb) || tkb < 4)
+                {
+                    Console.Error.WriteLine("Error: --target-kb must be an integer >= 4.");
+                    return 1;
+                }
+                imgTargetKb = tkb;
             }
             else
             {
@@ -208,12 +243,36 @@ internal static class Program
             };
         }
 
+        ImageCompressSettings? imgCompress = null;
+        bool needsImgCompress = action.RequiresImageCompressDialog || option?.RequiresImageCompressDialog == true;
+        if (needsImgCompress || imgQuality.HasValue || imgTargetKb.HasValue)
+        {
+            imgCompress = new ImageCompressSettings
+            {
+                Quality = imgQuality ?? 80,
+                ScalePercent = imgScale,
+                OutputFormat = imgFormat,
+                StripMetadata = true,
+                TargetMaxKb = imgTargetKb
+            };
+        }
+
         if (printOnly)
         {
             if (partition != null)
             {
                 string ffmpegExe = locator.Resolve("ffmpeg") ?? "ffmpeg";
                 Console.WriteLine($"# Custom partition: {partition.ChunkDurationSeconds:0.#}s chunks (overlap {partition.OverlapSeconds:0.#}s) via {ffmpegExe}");
+                return 0;
+            }
+
+            if (imgCompress != null)
+            {
+                string magickExe = locator.Resolve("magick") ?? "magick";
+                string outExt = ImageCompressHelper.ResolveOutputExtension(files[0], imgCompress.OutputFormat);
+                string outPathPreview = OutputNaming.ResolveOutputPath(files[0], $"_q{imgCompress.Quality}", outExt, settings.OutputMode, settings.CustomOutputFolder);
+                var magickArgs = ImageCompressHelper.BuildMagickArguments(files[0], outPathPreview, imgCompress, toStdout: false);
+                Console.WriteLine(CommandBuilder.FormatDisplayCommand(magickExe, magickArgs));
                 return 0;
             }
 
@@ -273,7 +332,8 @@ internal static class Program
             InputPaths = files,
             TrimStart = trimStart,
             TrimEnd = trimEnd,
-            Partition = partition
+            Partition = partition,
+            ImageCompress = imgCompress
         });
 
         Console.WriteLine();
@@ -306,6 +366,10 @@ Usage:
       --trim-end HH:MM:SS                    End timestamp for video_trim / audio_trim
       --partition-sec SECONDS                Custom chunk length for video_split:custom / audio_split:custom
       --partition-overlap SECONDS            Optional overlap between custom partition chunks
+      --quality 10..100                      Compression quality for image_compress:live
+      --scale 25..100                        Scale percentage for image_compress:live
+      --format same|webp|jpg|png             Output format for image_compress:live
+      --target-kb KB                         Auto-fit quality to stay under target KB for image_compress:live
   slicering undo                              Delete the outputs from the most recent SliceRing run
 
 Examples:

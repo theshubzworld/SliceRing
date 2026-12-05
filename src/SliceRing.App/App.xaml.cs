@@ -397,6 +397,17 @@ public partial class App : System.Windows.Application
             partition = pdlg.ResultSettings;
         }
 
+        ImageCompressSettings? imgCompress = null;
+        byte[]? preRenderedImage = null;
+        if (action.RequiresImageCompressDialog || option?.RequiresImageCompressDialog == true)
+        {
+            var idlg = new ImageCompressDialog(e.FilePaths, _locator.Resolve("magick"));
+            if (idlg.ShowDialog() != true)
+                return;
+            imgCompress = idlg.ResultSettings;
+            preRenderedImage = e.FilePaths.Count == 1 ? idlg.LastEncodedBytes : null;
+        }
+
         _jobQueue.Enqueue(new JobExecutionRequest
         {
             Action = action,
@@ -404,7 +415,9 @@ public partial class App : System.Windows.Application
             InputPaths = e.FilePaths,
             TrimStart = trimStart,
             TrimEnd = trimEnd,
-            Partition = partition
+            Partition = partition,
+            ImageCompress = imgCompress,
+            PreRenderedImageBytes = preRenderedImage
         });
     }
 

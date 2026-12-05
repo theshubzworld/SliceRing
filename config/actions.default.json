@@ -318,10 +318,16 @@
       "label": "Compress",
       "icon": "🗜",
       "category": "Image",
-      "description": "Reduce image file size with quality presets",
+      "description": "Reduce image file size with live exact KB preview or quick presets",
       "extensions": ["png", "jpg", "jpeg", "webp", "bmp", "tiff", "heic"],
       "backend": "magick",
       "subOptions": [
+        {
+          "id": "live",
+          "label": "Live Size (KB)...",
+          "description": "Interactive slider with exact real KB readout, before/after preview, format & target-KB auto-fit",
+          "requiresImageCompressDialog": true
+        },
         {
           "id": "small",
           "label": "Small",

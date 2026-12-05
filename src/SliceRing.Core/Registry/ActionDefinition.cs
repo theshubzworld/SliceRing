@@ -50,6 +50,9 @@ public sealed class ActionDefinition
     /// <summary>If true, prompts user for custom partition length/count/overlap before running.</summary>
     public bool RequiresPartitionDialog { get; set; } = false;
 
+    /// <summary>If true, opens the interactive live-KB image compression dialog before running.</summary>
+    public bool RequiresImageCompressDialog { get; set; } = false;
+
     /// <summary>If true, only appears when the selection contains at least one video AND at least one audio file.</summary>
     public bool RequiresMixedAudioVideo { get; set; } = false;
 
@@ -81,6 +84,7 @@ public sealed class ActionOption
     public double? EstimatedSizeRatio { get; set; }
     public double? TargetSizeMb { get; set; }
     public bool RequiresPartitionDialog { get; set; } = false;
+    public bool RequiresImageCompressDialog { get; set; } = false;
 }
 
 public sealed class RegistryLoadResult
