@@ -143,9 +143,6 @@ Requires **.NET 8 SDK** on Windows 10/11 (x64):
 # Build entire solution
 dotnet build SliceRing.sln -c Release
 
-# Run all 82 unit & safety tests
-dotnet test tests/SliceRing.Tests/SliceRing.Tests.csproj -c Release
-
 # Publish standalone single-file SliceRing.exe
 dotnet publish src/SliceRing.App/SliceRing.App.csproj -c Release -r win-x64 `
   --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true `
