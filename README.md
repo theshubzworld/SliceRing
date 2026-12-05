@@ -10,6 +10,7 @@
 
 [![Latest Release](https://img.shields.io/github/v/release/theshubzworld/SliceRing?style=for-the-badge&color=14B8A6&label=Download)](https://github.com/theshubzworld/SliceRing/releases/latest)
 [![Live Site](https://img.shields.io/badge/Website-theshubzworld.github.io/SliceRing-0F172A?style=for-the-badge&logo=githubpages&logoColor=5EEAD4)](https://theshubzworld.github.io/SliceRing/)
+[![Buy Me a Coffee](https://img.shields.io/badge/%E2%98%95%20Buy%20Me%20a%20Coffee-Support%20SliceRing-FFDD00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=181920)](https://buymeacoffee.com/shubzworld)
 [![Windows 10/11](https://img.shields.io/badge/Windows-10%20%2F%2011%20(x64)-0F172A?style=for-the-badge&logo=windows11&logoColor=5EEAD4)](https://github.com/theshubzworld/SliceRing/releases/latest)
 [![.NET 8](https://img.shields.io/badge/.NET-8.0%20WPF-0F172A?style=for-the-badge&logo=dotnet&logoColor=5EEAD4)](#build-from-source)
 [![100% Local](https://img.shields.io/badge/Privacy-100%25%20Local%20%26%20Offline-0F172A?style=for-the-badge&logoColor=5EEAD4)](#safety-first-by-design)
@@ -154,17 +155,80 @@ dotnet publish src/SliceRing.App/SliceRing.App.csproj -c Release -r win-x64 `
 
 ---
 
-## More Tools by [@theshubzworld](https://github.com/theshubzworld)
+## 🤝 Contributing
 
-- **[SliceRing](https://theshubzworld.github.io/SliceRing/)** — Instant radial file actions right at your cursor
-- **[ShutDaCut](https://theshubzworld.github.io/ShutDaCut/)** — Local-first AI video editor for Windows
-- **[RecordME](https://theshubzworld.github.io/RecordME/)** — Fast, clean screen recording utility
-- **[OwliO](https://theshubzworld.github.io/OwliO/)** — Desktop companion utility
+Contributions are very welcome — whether that's new file actions, presets, radial themes, or performance fixes.
+
+1. Fork the repo and branch from `main`:
+   ```powershell
+   git checkout -b feature/my-improvement
+   ```
+2. Make your change, then confirm it builds cleanly:
+   ```powershell
+   dotnet build SliceRing.sln -c Release
+   ```
+3. Commit and open a Pull Request.
+
+Found a bug or have an idea? [Open an issue](https://github.com/theshubzworld/SliceRing/issues).
 
 ---
 
+## 🧩 More apps by Shubz World
+
+<table>
+  <tr>
+    <td align="center" width="52">
+      <a href="https://theshubzworld.github.io/ShutDaCut/">
+        <img src="docs/assets/shutdacut-icon-128.png" width="36" height="36" alt="ShutDaCut" />
+      </a>
+    </td>
+    <td>
+      <strong><a href="https://theshubzworld.github.io/ShutDaCut/">ShutDaCut</a></strong> &nbsp;·&nbsp; <a href="https://theshubzworld.github.io/ShutDaCut/">Website</a> &nbsp;·&nbsp; <a href="https://github.com/theshubzworld/ShutDaCut">GitHub</a><br />
+      <sub>Free, local-first AI video editor for Windows — 60fps multi-track timeline, Groq Whisper word-synced lyrics, Premiere Color &amp; WebAudio EQ, 4 Studio Themes &amp; NVIDIA NVENC + optional RTX NGX 4K upscaling.</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="52">
+      <a href="https://theshubzworld.github.io/RecordME/">
+        <img src="docs/assets/recordme-icon-128.png" width="36" height="36" alt="Recordme" />
+      </a>
+    </td>
+    <td>
+      <strong><a href="https://theshubzworld.github.io/RecordME/">Recordme</a></strong> &nbsp;·&nbsp; <a href="https://theshubzworld.github.io/RecordME/">Website</a> &nbsp;·&nbsp; <a href="https://github.com/theshubzworld/RecordME">GitHub</a><br />
+      <sub>Free Windows system-tray screen recorder, 5 ms freeze-frame snip with auto window snap, 13-tool Paint Studio, 65 ms offline OCR &amp; smart auto-zoom motion editor.</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="52">
+      <a href="https://theshubzworld.github.io/OwliO/">
+        <img src="docs/assets/owlio-icon-128.png" width="36" height="36" alt="Owlio" />
+      </a>
+    </td>
+    <td>
+      <strong><a href="https://theshubzworld.github.io/OwliO/">Owlio</a></strong> &nbsp;·&nbsp; <a href="https://theshubzworld.github.io/OwliO/">Website</a> &nbsp;·&nbsp; <a href="https://github.com/theshubzworld/OwliO">GitHub</a><br />
+      <sub>Free, 100% offline Windows voice typing across 100+ languages, 27 Indian languages &amp; Hinglish powered by local Whisper, Bodhan Flex &amp; Parakeet TDT.</sub>
+    </td>
+  </tr>
+</table>
+
+---
+
+## 📄 License
+
+Released under the **Apache License 2.0**. See [LICENSE](LICENSE) for the full terms.
+
+<br>
+
 <div align="center">
-  <img src="brand/SliceRing-Logo.svg" alt="SliceRing" width="220" />
-  <br />
-  <sub>Built with .NET 8 & WPF • 100% Local • Originals Never Touched</sub>
+
+<img src="docs/assets/SliceRing-Icon.png" width="44" height="44" alt="SliceRing icon">
+
+**SliceRing** · *Hold. Spin. Done.*
+
+<sub>Crafted for Windows with ❤️ by <a href="https://github.com/theshubzworld">Shubz World (@theshubzworld)</a> · <a href="https://theinstadna.com">theinstadna.com</a> · Instagram: <a href="https://instagram.com/theinstadna">@theinstadna</a> · <a href="https://instagram.com/shubz.ai.labs">@shubz.ai.labs</a></sub>
+
+<br><br>
+
+<a href="https://buymeacoffee.com/shubzworld"><img src="https://img.shields.io/badge/%E2%98%95%20Buy%20Me%20a%20Coffee-Support%20Shubz%20World-FFDD00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=181920" alt="Buy Me a Coffee"></a>
+
 </div>
