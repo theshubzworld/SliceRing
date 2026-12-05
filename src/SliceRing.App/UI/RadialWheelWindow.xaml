@@ -1,0 +1,185 @@
+<Window x:Class="SliceRing.App.UI.RadialWheelWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="SliceRing Wheel"
+        Width="540"
+        Height="620"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        Topmost="True"
+        ShowInTaskbar="False"
+        ShowActivated="False"
+        ResizeMode="NoResize"
+        AllowDrop="True"
+        UseLayoutRounding="True">
+
+    <!-- Subtle near-invisible hit shield (#01000000) prevents accidental clicks leaking through to underlying UI -->
+    <Grid x:Name="RootGrid" Background="#01000000" Opacity="0">
+        <Grid.RenderTransform>
+            <ScaleTransform x:Name="WheelScale" CenterX="270" CenterY="260" ScaleX="0.88" ScaleY="0.88" />
+        </Grid.RenderTransform>
+
+        <!-- VIEW 1: DESKTOP RADIAL WHEEL (single wheel only — never two simultaneous wheels) -->
+        <Canvas x:Name="WheelCanvas"
+                HorizontalAlignment="Left"
+                VerticalAlignment="Top"
+                Background="Transparent" />
+
+        <!-- VIEW 2: RESPONSIVE COMPACT 2/3-COLUMN ACTION GRID (small screens / narrow viewports) -->
+        <Border x:Name="CompactGridPanel"
+                HorizontalAlignment="Stretch"
+                VerticalAlignment="Top"
+                CornerRadius="16"
+                BorderThickness="1.5"
+                Padding="14"
+                Visibility="Collapsed">
+            <DockPanel LastChildFill="True">
+                <!-- Independent header (Drop File / Preview / File Badge) -->
+                <Border x:Name="GridHeaderBorder"
+                        DockPanel.Dock="Top"
+                        CornerRadius="10"
+                        BorderThickness="1"
+                        Padding="12,8"
+                        Margin="0,0,0,10">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel>
+                            <TextBlock x:Name="GridHeaderTitle"
+                                       FontFamily="Segoe UI"
+                                       FontSize="14.5"
+                                       FontWeight="Bold"
+                                       TextTrimming="CharacterEllipsis"/>
+                            <TextBlock x:Name="GridHeaderSubtitle"
+                                       FontFamily="Segoe UI"
+                                       FontSize="11.5"
+                                       FontWeight="SemiBold"/>
+                        </StackPanel>
+                        <Button Grid.Column="1"
+                                Content="&#xE8BB;"
+                                FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets"
+                                Width="28"
+                                Height="28"
+                                Background="Transparent"
+                                BorderThickness="0"
+                                Foreground="#94A3B8"
+                                FontSize="12"
+                                Cursor="Hand"
+                                Click="OnCancelButtonClick"/>
+                    </Grid>
+                </Border>
+
+                <!-- Clean paginated 2 or 3 column action grid (zero clipped tiles, zero hidden actions) -->
+                <UniformGrid x:Name="CompactActionGrid" Columns="2"/>
+            </DockPanel>
+        </Border>
+
+        <!-- VIEW 3: DEDICATED CONTEXTUAL SUBMENU / PRESETS PANEL (replaces wheel on action select) -->
+        <Border x:Name="SubmenuPanel"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Top"
+                CornerRadius="16"
+                BorderThickness="1.8"
+                Padding="18,16"
+                Visibility="Collapsed">
+            <DockPanel LastChildFill="True">
+                <!-- Submenu Header with Back button -->
+                <Grid DockPanel.Dock="Top" Margin="0,0,0,14">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Button x:Name="SubmenuBackButton"
+                            Content="← Back"
+                            Padding="11,5"
+                            FontFamily="Segoe UI"
+                            FontSize="12.5"
+                            FontWeight="SemiBold"
+                            BorderThickness="1"
+                            Cursor="Hand"
+                            Click="OnSubmenuBackClick"/>
+
+                    <StackPanel Grid.Column="1" Margin="12,0,8,0" VerticalAlignment="Center">
+                        <TextBlock x:Name="SubmenuTitleText"
+                                   FontFamily="Segoe UI"
+                                   FontSize="16"
+                                   FontWeight="Bold"
+                                   TextTrimming="CharacterEllipsis"/>
+                        <TextBlock x:Name="SubmenuSubtitleText"
+                                   FontFamily="Segoe UI"
+                                   FontSize="12"
+                                   TextTrimming="CharacterEllipsis"/>
+                    </StackPanel>
+
+                    <Button Grid.Column="2"
+                            Content="&#xE8BB;"
+                            FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets"
+                            Width="28"
+                            Height="28"
+                            Background="Transparent"
+                            BorderThickness="0"
+                            Foreground="#94A3B8"
+                            FontSize="12"
+                            Cursor="Hand"
+                            Click="OnCancelButtonClick"/>
+                </Grid>
+
+                <!-- Preset Option Cards -->
+                <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                    <StackPanel x:Name="SubmenuOptionsPanel"/>
+                </ScrollViewer>
+            </DockPanel>
+        </Border>
+
+        <!-- CONTEXTUAL DESCRIPTION PANEL (always positioned cleanly below the wheel/grid) -->
+        <Border x:Name="DescriptionPanel"
+                HorizontalAlignment="Left"
+                VerticalAlignment="Top"
+                Padding="16,10"
+                CornerRadius="14"
+                BorderThickness="1.4"
+                IsHitTestVisible="False">
+            <Grid VerticalAlignment="Center">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                    <TextBlock x:Name="DescriptionTitleText"
+                               FontFamily="Segoe UI"
+                               FontSize="13.5"
+                               FontWeight="Bold"
+                               TextTrimming="CharacterEllipsis"/>
+                    <TextBlock x:Name="DescriptionBodyText"
+                               Margin="0,2,0,0"
+                               FontFamily="Segoe UI"
+                               FontSize="12.5"
+                               LineHeight="16.5"
+                               MaxHeight="34"
+                               TextWrapping="Wrap"
+                               TextTrimming="WordEllipsis"/>
+                </StackPanel>
+
+                <Border x:Name="EstimateBadge"
+                        Grid.Column="1"
+                        Margin="12,0,0,0"
+                        Padding="9,4"
+                        CornerRadius="9"
+                        VerticalAlignment="Center"
+                        Visibility="Collapsed">
+                    <TextBlock x:Name="EstimateText"
+                               FontFamily="Segoe UI"
+                               FontSize="12"
+                               FontWeight="Bold"
+                               Foreground="White"/>
+                </Border>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

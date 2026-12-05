@@ -1,0 +1,59 @@
+
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{32529FB4-DBD3-424C-B3D2-770C2F5F8554}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SliceRing.Native", "src\SliceRing.Native\SliceRing.Native.csproj", "{04DF142B-A6E8-4B06-A45A-1ECB78E408BE}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SliceRing.App", "src\SliceRing.App\SliceRing.App.csproj", "{1209DE9E-CDCE-49C1-916D-C997E0B5360B}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SliceRing.Cli", "src\SliceRing.Cli\SliceRing.Cli.csproj", "{382528C6-152F-4016-8189-C9D23DD46E2A}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{A8D43276-5F87-4BC2-B9EB-E5A01B576824}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SliceRing.Tests", "tests\SliceRing.Tests\SliceRing.Tests.csproj", "{6B7FD47D-59FB-4F9F-B01E-15A49DF803A3}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tools", "tools", "{7D41076B-AB3E-4B4D-8B2C-A7AADF2FA70B}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SliceRing.UiSnapshots", "tools\SliceRing.UiSnapshots\SliceRing.UiSnapshots.csproj", "{8806D621-E4FD-4254-97BC-6B90D78BE500}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{04DF142B-A6E8-4B06-A45A-1ECB78E408BE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{04DF142B-A6E8-4B06-A45A-1ECB78E408BE}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{04DF142B-A6E8-4B06-A45A-1ECB78E408BE}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{04DF142B-A6E8-4B06-A45A-1ECB78E408BE}.Release|Any CPU.Build.0 = Release|Any CPU
+		{1209DE9E-CDCE-49C1-916D-C997E0B5360B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1209DE9E-CDCE-49C1-916D-C997E0B5360B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1209DE9E-CDCE-49C1-916D-C997E0B5360B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1209DE9E-CDCE-49C1-916D-C997E0B5360B}.Release|Any CPU.Build.0 = Release|Any CPU
+		{382528C6-152F-4016-8189-C9D23DD46E2A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{382528C6-152F-4016-8189-C9D23DD46E2A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{382528C6-152F-4016-8189-C9D23DD46E2A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{382528C6-152F-4016-8189-C9D23DD46E2A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{6B7FD47D-59FB-4F9F-B01E-15A49DF803A3}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6B7FD47D-59FB-4F9F-B01E-15A49DF803A3}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6B7FD47D-59FB-4F9F-B01E-15A49DF803A3}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6B7FD47D-59FB-4F9F-B01E-15A49DF803A3}.Release|Any CPU.Build.0 = Release|Any CPU
+		{8806D621-E4FD-4254-97BC-6B90D78BE500}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8806D621-E4FD-4254-97BC-6B90D78BE500}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{8806D621-E4FD-4254-97BC-6B90D78BE500}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{8806D621-E4FD-4254-97BC-6B90D78BE500}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{04DF142B-A6E8-4B06-A45A-1ECB78E408BE} = {32529FB4-DBD3-424C-B3D2-770C2F5F8554}
+		{1209DE9E-CDCE-49C1-916D-C997E0B5360B} = {32529FB4-DBD3-424C-B3D2-770C2F5F8554}
+		{382528C6-152F-4016-8189-C9D23DD46E2A} = {32529FB4-DBD3-424C-B3D2-770C2F5F8554}
+		{6B7FD47D-59FB-4F9F-B01E-15A49DF803A3} = {A8D43276-5F87-4BC2-B9EB-E5A01B576824}
+		{8806D621-E4FD-4254-97BC-6B90D78BE500} = {7D41076B-AB3E-4B4D-8B2C-A7AADF2FA70B}
+	EndGlobalSection
+EndGlobal

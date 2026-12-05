@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Renders SliceRing's real WPF windows offscreen (dashboard pages at several window sizes and DPI scales, every wheel
+    theme, toast states, trim dialog), saves PNGs, and runs automated UI quality checks. Exit code 1 = errors found.
+    How to run it and the available options are described in docs/RELEASE_CHECKLIST.md and in Program.cs.
+    Not part of the shipped app. Implicit usings are off on purpose: WPF + WinForms share too many type names.
+  -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0-windows10.0.19041.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <RootNamespace>SliceRing.UiSnapshots</RootNamespace>
+    <AssemblyName>SliceRing.UiSnapshots</AssemblyName>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\SliceRing.App\SliceRing.App.csproj" />
+    <ProjectReference Include="..\..\src\SliceRing.Core\SliceRing.Core.csproj" />
+  </ItemGroup>
+
+</Project>

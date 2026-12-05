@@ -1,0 +1,37 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows10.0.19041.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+    <AssemblyName>SliceRing</AssemblyName>
+    <RootNamespace>SliceRing.App</RootNamespace>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets\SliceRing.ico</ApplicationIcon>
+    <Version>1.0.0</Version>
+    <Product>SliceRing</Product>
+    <AssemblyTitle>SliceRing</AssemblyTitle>
+    <Description>SliceRing — Hold. Spin. Done. Instant radial file actions right at your cursor.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\SliceRing.Core\SliceRing.Core.csproj" />
+    <ProjectReference Include="..\SliceRing.Native\SliceRing.Native.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Same lifted-slice ring icon for the exe, the tray (loaded at the display's small-icon size) and the installer. -->
+    <EmbeddedResource Include="Assets\SliceRing.ico" LogicalName="SliceRing.ico" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="..\..\config\actions.default.json" Link="config\actions.default.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+
+</Project>
