@@ -1,871 +1,782 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SliceRing — Hold. Spin. Done.</title>
-  <meta name="description" content="Instant, 100% local radial file actions right under your cursor for Windows 10 & 11. Compress, convert, trim, partition, PDF to PNG, and zip without opening heavy apps." />
-  <meta property="og:title" content="SliceRing — Hold. Spin. Done." />
-  <meta property="og:description" content="Instant radial file actions right at your cursor for Windows 10 & 11. 35+ local offline tools, visual audio/video trimmer, custom partitioning, and one-click safe undo." />
-  <meta property="og:image" content="https://theshubzworld.github.io/SliceRing/assets/SliceRing-Banner.png" />
-  <meta property="og:type" content="website" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <link rel="icon" type="image/x-icon" href="assets/SliceRing.ico" />
-  <link rel="icon" type="image/png" href="assets/SliceRing-Icon.png" />
-  <style>
-    :root {
-      --bg: #070a0f;
-      --bg-elev: #0d121a;
-      --surface: #121925;
-      --surface-2: #182232;
-      --border: rgba(148, 163, 184, 0.16);
-      --border-strong: rgba(94, 234, 212, 0.35);
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --subtle: #64748b;
-      --accent: #5eead4;
-      --accent-2: #14b8a6;
-      --accent-glow: rgba(45, 212, 191, 0.22);
-      --radius: 16px;
-      --max: 1180px;
-    }
+<!doctype html>
+<html lang="en" data-theme="paper">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SliceRing — Hold. Spin. Done. Instant Radial File Actions for Windows</title>
+    <meta
+      name="description"
+      content="Hold Space on any file in Windows Explorer or Desktop and flick onto 35+ local actions — live exact-KB image compression, visual audio/video trimmer, partitioning, 600 DPI PDF to PNG, and safe one-click Undo."
+    />
+    <meta name="author" content="Shubz World (@theshubzworld)" />
+    <link rel="icon" type="image/x-icon" href="./assets/SliceRing.ico" />
+    <link rel="icon" type="image/png" href="./assets/SliceRing-Icon.png" />
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body {
-      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Inter, Roboto, sans-serif;
-      background:
-        radial-gradient(900px 540px at 76% 6%, rgba(20, 184, 166, 0.14), transparent 65%),
-        radial-gradient(640px 440px at 14% 18%, rgba(56, 189, 248, 0.08), transparent 70%),
-        var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-      overflow-x: hidden;
-    }
+    <!-- Open Graph / Social Preview -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://theshubzworld.github.io/SliceRing/" />
+    <meta property="og:title" content="SliceRing — Hold. Spin. Done. Instant Radial File Actions for Windows" />
+    <meta
+      property="og:description"
+      content="100% local radial wheel for Windows 10/11 — 35+ instant video, audio, image, PDF & archive actions right at your cursor. Live exact-KB image compression, waveform trimmer, and safe Undo."
+    />
+    <meta property="og:image" content="https://theshubzworld.github.io/SliceRing/assets/SliceRing-Banner.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="SliceRing — Instant Radial File Actions for Windows" />
+    <meta name="twitter:image" content="https://theshubzworld.github.io/SliceRing/assets/SliceRing-Banner.png" />
 
-    a { color: inherit; text-decoration: none; }
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css?v=2" />
+  </head>
+  <body>
+    <div class="clapper-ribbon" aria-hidden="true"></div>
 
-    /* NAV */
-    .nav {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      backdrop-filter: blur(16px);
-      background: rgba(7, 10, 15, 0.78);
-      border-bottom: 1px solid var(--border);
-    }
-    .nav-inner {
-      max-width: var(--max);
-      margin: 0 auto;
-      padding: 14px 24px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-    }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 11px;
-      font-weight: 700;
-      font-size: 1.2rem;
-      letter-spacing: -0.02em;
-    }
-    .brand img {
-      width: 34px;
-      height: 34px;
-      border-radius: 9px;
-      box-shadow: 0 0 18px rgba(94, 234, 212, 0.24);
-    }
-    .brand span { color: var(--accent); }
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 24px;
-      font-size: 0.92rem;
-      color: var(--muted);
-    }
-    .nav-links a:hover { color: var(--text); }
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 9px;
-      padding: 10px 18px;
-      border-radius: 11px;
-      font-weight: 600;
-      font-size: 0.92rem;
-      transition: transform 0.16s ease, box-shadow 0.2s ease, background 0.16s ease, border-color 0.16s ease;
-      cursor: pointer;
-      border: 1px solid transparent;
-    }
-    .btn:active { transform: translateY(1px); }
-    .btn-primary {
-      background: linear-gradient(135deg, #5eead4, #14b8a6);
-      color: #051618;
-      box-shadow: 0 8px 28px rgba(20, 184, 166, 0.30);
-    }
-    .btn-primary:hover {
-      box-shadow: 0 10px 34px rgba(94, 234, 212, 0.45);
-      transform: translateY(-1px);
-    }
-    .btn-secondary {
-      background: var(--surface);
-      color: var(--text);
-      border-color: var(--border);
-    }
-    .btn-secondary:hover {
-      border-color: var(--border-strong);
-      background: var(--surface-2);
-    }
+    <header class="site-header">
+      <div class="container nav-inner">
+        <a href="#top" class="brand" aria-label="SliceRing Home">
+          <img src="./assets/SliceRing-Icon.png" alt="" class="brand-mark" width="36" height="36" />
+          <span>Slice<span class="brand-accent">Ring</span></span>
+        </a>
 
-    /* LAYOUT */
-    .container {
-      max-width: var(--max);
-      margin: 0 auto;
-      padding: 0 24px;
-    }
-    section { padding: 84px 0; }
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: rgba(20, 184, 166, 0.10);
-      border: 1px solid rgba(94, 234, 212, 0.30);
-      color: #99f6e4;
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-    }
-    .dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--accent);
-      box-shadow: 0 0 10px var(--accent);
-    }
-    h1 {
-      font-size: clamp(2.6rem, 5vw, 4.1rem);
-      font-weight: 800;
-      letter-spacing: -0.035em;
-      line-height: 1.06;
-      margin-top: 18px;
-    }
-    h1 .accent {
-      background: linear-gradient(120deg, #99f6e4, #2dd4bf);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-    h2 {
-      font-size: clamp(1.8rem, 3.2vw, 2.5rem);
-      font-weight: 700;
-      letter-spacing: -0.025em;
-      margin-top: 12px;
-    }
-    .lead {
-      font-size: 1.12rem;
-      color: var(--muted);
-      max-width: 560px;
-      margin-top: 18px;
-    }
+        <nav class="nav-links" aria-label="Primary">
+          <a href="#features">Features</a>
+          <a href="#studio-look">Themes &amp; Shots</a>
+          <a href="#shortcuts">Shortcuts &amp; CLI</a>
+          <a href="#compare">Compare</a>
+          <a href="#releases">Releases</a>
+          <a href="#more-apps">More Apps</a>
+        </nav>
 
-    /* HERO */
-    .hero {
-      padding: 70px 0 64px;
-    }
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.05fr 0.95fr;
-      gap: 48px;
-      align-items: center;
-    }
-    .hero-cta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 28px;
-    }
-    .hero-cta .btn { padding: 13px 22px; font-size: 0.98rem; }
-    .hero-meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 18px;
-      margin-top: 22px;
-      font-size: 0.85rem;
-      color: var(--subtle);
-    }
-    .hero-meta span {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .kbd {
-      display: inline-block;
-      padding: 2px 8px;
-      border-radius: 6px;
-      background: var(--surface-2);
-      border: 1px solid var(--border-strong);
-      color: var(--accent);
-      font-family: Consolas, monospace;
-      font-size: 0.8rem;
-      font-weight: 700;
-    }
-
-    /* INTERACTIVE WHEEL CARD */
-    .wheel-stage {
-      background: linear-gradient(180deg, rgba(18, 25, 37, 0.92), rgba(10, 14, 21, 0.96));
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 24px;
-      position: relative;
-      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55), 0 0 80px rgba(20, 184, 166, 0.10);
-    }
-    .stage-controls {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-    .chip-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-    .chip {
-      padding: 5px 11px;
-      border-radius: 8px;
-      font-size: 0.78rem;
-      font-weight: 600;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--border);
-      color: var(--muted);
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-    .chip:hover { color: var(--text); border-color: rgba(148, 163, 184, 0.35); }
-    .chip.active {
-      background: rgba(94, 234, 212, 0.16);
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-    .wheel-svg-wrap {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: 6px 0;
-    }
-    #demoWheel {
-      width: 100%;
-      max-width: 390px;
-      height: auto;
-      user-select: none;
-    }
-    .slice-group { cursor: pointer; transition: transform 0.18s cubic-bezier(.22,1,.36,1); }
-    .wheel-info {
-      margin-top: 12px;
-      padding: 13px 16px;
-      border-radius: 13px;
-      background: rgba(8, 11, 16, 0.85);
-      border: 1px solid var(--border-strong);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      min-height: 68px;
-    }
-    .wheel-info-title { font-weight: 700; font-size: 0.95rem; color: var(--text); }
-    .wheel-info-desc { font-size: 0.83rem; color: var(--muted); margin-top: 2px; }
-    .wheel-info-est {
-      flex-shrink: 0;
-      padding: 4px 10px;
-      border-radius: 8px;
-      background: rgba(94, 234, 212, 0.16);
-      color: var(--accent);
-      font-size: 0.78rem;
-      font-weight: 700;
-    }
-
-    /* CARDS & GRIDS */
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
-      margin-top: 36px;
-    }
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 22px;
-      margin-top: 36px;
-    }
-    .card {
-      background: var(--bg-elev);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 24px;
-      transition: border-color 0.2s ease, transform 0.2s ease;
-    }
-    .card:hover {
-      border-color: var(--border-strong);
-      transform: translateY(-2px);
-    }
-    .card-num {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      background: rgba(94, 234, 212, 0.12);
-      border: 1px solid rgba(94, 234, 212, 0.3);
-      color: var(--accent);
-      display: grid;
-      place-items: center;
-      font-weight: 800;
-      font-size: 0.9rem;
-      margin-bottom: 14px;
-    }
-    .card h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 8px; }
-    .card p { font-size: 0.92rem; color: var(--muted); }
-
-    /* SCREENSHOTS */
-    .shot-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 28px;
-      margin-bottom: 20px;
-    }
-    .shot-frame {
-      background: var(--bg-elev);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 18px;
-      text-align: center;
-      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
-    }
-    .shot-frame img {
-      max-width: 100%;
-      max-height: 560px;
-      border-radius: 12px;
-      display: block;
-      margin: 0 auto;
-    }
-    .shot-caption {
-      margin-top: 14px;
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
-
-    /* ACTION EXPLORER */
-    .action-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
-      gap: 14px;
-      margin-top: 24px;
-    }
-    .action-card {
-      background: var(--bg-elev);
-      border: 1px solid var(--border);
-      border-radius: 13px;
-      padding: 16px;
-    }
-    .action-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 6px;
-    }
-    .action-name { font-weight: 700; font-size: 0.95rem; }
-    .action-tag {
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 6px;
-      background: rgba(148, 163, 184, 0.12);
-      color: var(--accent);
-      text-transform: uppercase;
-    }
-    .action-desc { font-size: 0.84rem; color: var(--muted); }
-
-    /* SAFETY BANNER */
-    .cta-box {
-      background: linear-gradient(135deg, rgba(16, 33, 39, 0.95), rgba(11, 15, 23, 0.98));
-      border: 1px solid var(--border-strong);
-      border-radius: 24px;
-      padding: 48px 36px;
-      text-align: center;
-      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.5);
-    }
-    .cta-box p {
-      color: var(--muted);
-      max-width: 600px;
-      margin: 14px auto 28px;
-      font-size: 1.02rem;
-    }
-    .code-snippet {
-      max-width: 560px;
-      margin: 22px auto 0;
-      padding: 14px 18px;
-      border-radius: 12px;
-      background: #06090d;
-      border: 1px solid var(--border);
-      font-family: Consolas, monospace;
-      font-size: 0.84rem;
-      color: #cbd5e1;
-      text-align: left;
-      overflow-x: auto;
-    }
-
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 36px 0 48px;
-      color: var(--subtle);
-      font-size: 0.88rem;
-    }
-    .footer-inner {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-    }
-    .footer-links { display: flex; flex-wrap: wrap; gap: 18px; }
-    .footer-links a:hover { color: var(--accent); }
-
-    @media (max-width: 920px) {
-      .hero-grid { grid-template-columns: 1fr; }
-      .grid-3, .grid-2 { grid-template-columns: 1fr; }
-      .nav-links { display: none; }
-    }
-  </style>
-</head>
-<body>
-  <header class="nav">
-    <div class="nav-inner">
-      <a class="brand" href="#">
-        <img src="assets/SliceRing-Icon.png" alt="SliceRing icon" />
-        <div>Slice<span>Ring</span></div>
-      </a>
-      <nav class="nav-links">
-        <a href="#triggers">How It Works</a>
-        <a href="#screenshots">Screenshots</a>
-        <a href="#actions">35+ Actions</a>
-        <a href="#safety">Safety</a>
-        <a href="https://github.com/theshubzworld/SliceRing" target="_blank" rel="noopener">GitHub</a>
-      </nav>
-      <a class="btn btn-primary" href="https://github.com/theshubzworld/SliceRing/releases/latest/download/SliceRing-Setup-1.0.0.exe">
-        Download v1.0.0
-      </a>
-    </div>
-  </header>
-
-  <main>
-    <!-- HERO -->
-    <section class="hero">
-      <div class="container hero-grid">
-        <div>
-          <div class="eyebrow"><span class="dot"></span> Windows 10 &amp; 11 • 100% Local &amp; Offline</div>
-          <h1>Hold. <span class="accent">Spin.</span> Done.</h1>
-          <p class="lead">
-            Select any file in File Explorer or on your Desktop, hold <span class="kbd">Space</span>, and flick onto an instant radial action. Compress, convert, trim, partition, render 600 DPI PDFs, or zip — without ever opening heavy software.
-          </p>
-          <div class="hero-cta">
-            <a class="btn btn-primary" href="https://github.com/theshubzworld/SliceRing/releases/latest/download/SliceRing-Setup-1.0.0.exe">
-              ⬇ Download Installer (All-in-One)
-            </a>
-            <a class="btn btn-secondary" href="https://github.com/theshubzworld/SliceRing/releases/latest/download/SliceRing.exe">
-              Portable SliceRing.exe
-            </a>
+        <div class="nav-actions">
+          <div class="theme-switcher" role="group" aria-label="Theme Switcher">
+            <button type="button" class="theme-dot active" data-set-theme="paper" title="Warm Paper (Light) theme"></button>
+            <button type="button" class="theme-dot" data-set-theme="matcha" title="Matcha Cream (Light) theme"></button>
+            <button type="button" class="theme-dot" data-set-theme="dark" title="Carbon Dark theme"></button>
+            <button type="button" class="theme-dot" data-set-theme="espresso" title="Midnight Espresso (Dark) theme"></button>
           </div>
-          <div class="hero-meta">
-            <span>✓ Installer bundles FFmpeg, 7-Zip, ImageMagick &amp; GS</span>
-            <span>✓ Originals never overwritten</span>
-            <span>✓ 35+ actions + JSON plugins</span>
+          <a
+            href="https://github.com/theshubzworld/SliceRing"
+            target="_blank"
+            rel="noopener"
+            class="btn btn-secondary btn-sm"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path
+                d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55v-1.94c-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.07.78 2.15v3.19c0 .31.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"
+              />
+            </svg>
+            <span class="btn-text-hide">GitHub</span>
+          </a>
+          <a
+            data-download-setup
+            href="https://github.com/theshubzworld/SliceRing/releases/latest/download/SliceRing-Setup-1.0.0.exe"
+            class="btn btn-primary btn-sm"
+          >
+            Get App <span class="btn-text-hide" data-latest-version>v1.0.0</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- HERO -->
+      <section class="hero">
+        <div class="container hero-grid">
+          <div>
+            <div class="eyebrow">
+              <span class="rec-dot" aria-hidden="true"></span>
+              Instant Radial File Wheel · Windows 10 / 11
+            </div>
+            <h1>
+              Hold. Spin.<br />
+              Slice. <span class="accent">Done.</span>
+            </h1>
+            <p class="hero-sub">
+              A free, 100% local Windows system-tray utility that pops a fast radial action ring right under your cursor
+              — compress images with <strong>exact live KB preview</strong>, trim video &amp; audio waveforms, partition
+              clips, render 600 DPI PDFs, or zip without opening heavy apps.
+            </p>
+
+            <div class="hero-cta-row">
+              <a
+                data-download-setup
+                href="https://github.com/theshubzworld/SliceRing/releases/latest/download/SliceRing-Setup-1.0.0.exe"
+                class="btn btn-primary btn-lg"
+              >
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="7 10 12 15 17 10" />
+                  <line x1="12" y1="15" x2="12" y2="3" />
+                </svg>
+                <span>Download Installer</span>
+              </a>
+              <a
+                data-download-portable
+                href="https://github.com/theshubzworld/SliceRing/releases/latest/download/SliceRing.exe"
+                class="btn btn-secondary btn-lg"
+              >
+                Portable EXE
+              </a>
+            </div>
+
+            <div class="release-meta">
+              <span class="meta-pill">Version: <strong data-latest-version>v1.0.0</strong></span>
+              <span class="meta-pill">Installer: <strong id="latest-size">188.8 MB</strong></span>
+              <span class="meta-pill">Backends: <strong>All 5 Bundled</strong></span>
+              <span class="meta-pill">Account: <strong>None required</strong></span>
+            </div>
+
+            <p class="smartscreen-note">
+              All-in-one installer bundles FFmpeg, 7-Zip, ImageMagick, Ghostscript &amp; <code>slicering</code> CLI.
+              Unsigned open-source build: if Windows SmartScreen prompts on first launch, click
+              <strong>More info → Run anyway</strong>.
+            </p>
+          </div>
+
+          <!-- Interactive SliceRing Studio Monitor -->
+          <div class="monitor-wrap">
+            <div class="studio-monitor" aria-label="Interactive SliceRing Radial Wheel Preview">
+              <div class="monitor-chrome">
+                <div class="traffic-lights" aria-hidden="true">
+                  <span></span><span></span><span></span>
+                </div>
+                <div class="monitor-title" id="monitor-title">SliceRing · Explorer Selection · demo_clip.mp4</div>
+              </div>
+
+              <div class="wheel-viewport">
+                <div class="wheel-hud-row">
+                  <span class="wipe-badge wipe-badge-left" id="wipe-badge-left">Trigger · Tap + Hold Space</span>
+                  <span class="wipe-badge wipe-badge-right" id="wipe-badge-right">MP4 · 6 Slices Ready</span>
+                </div>
+
+                <svg id="hero-wheel-svg" viewBox="0 0 400 400" role="img" aria-label="Interactive SliceRing wheel"></svg>
+
+                <div class="wheel-desc-bar">
+                  <div>
+                    <div class="wheel-desc-title" id="wheel-desc-title">Compress · demo_clip.mp4</div>
+                    <div class="wheel-desc-sub" id="wheel-desc-sub">H.264/AAC presets (Small, Balanced, High)</div>
+                  </div>
+                  <span class="wheel-desc-est" id="wheel-desc-est">~55% size</span>
+                </div>
+              </div>
+
+              <div class="monitor-dock">
+                <div class="dock-tabs" role="tablist" aria-label="File Type Preview Modes">
+                  <button type="button" class="dock-tab active" data-mode="mp4"><kbd>MP4</kbd> Video</button>
+                  <button type="button" class="dock-tab" data-mode="wav"><kbd>WAV</kbd> Audio</button>
+                  <button type="button" class="dock-tab" data-mode="png"><kbd>PNG</kbd> Live KB</button>
+                  <button type="button" class="dock-tab" data-mode="pdf"><kbd>PDF</kbd> 600 DPI</button>
+                </div>
+                <div class="dock-status" id="dock-status">Hold Space · Hover &amp; Release</div>
+              </div>
+            </div>
           </div>
         </div>
+      </section>
 
-        <!-- LIVE INTERACTIVE WHEEL -->
-        <div class="wheel-stage" id="try">
-          <div class="stage-controls">
-            <div class="chip-group" id="fileTypeChips" aria-label="Choose file type">
-              <button class="chip active" data-type="mp4">MP4 Video</button>
-              <button class="chip" data-type="wav">WAV Audio</button>
-              <button class="chip" data-type="pdf">PDF Doc</button>
-              <button class="chip" data-type="png">PNG Image</button>
-              <button class="chip" data-type="zip">ZIP Archive</button>
-            </div>
-            <div class="chip-group" id="themeChips" aria-label="Choose wheel theme">
-              <button class="chip active" data-theme="neon">Neon</button>
-              <button class="chip" data-theme="frosted">Daylight</button>
-              <button class="chip" data-theme="sunset">Ember</button>
-            </div>
+      <!-- METRICS -->
+      <section class="metrics-strip" aria-label="SliceRing highlights">
+        <div class="container metrics-grid">
+          <div class="metric-card">
+            <div class="metric-val">35<span class="accent">+</span></div>
+            <div class="metric-label">Context-aware file actions</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-val">Exact <span class="accent">KB</span></div>
+            <div class="metric-label">Real-time image size &amp; auto-fit</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-val">120 <span class="accent">Hz</span></div>
+            <div class="metric-label">Native WPF zero-stutter wheel</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-val">5 <span class="accent">/ 5</span></div>
+            <div class="metric-label">Bundled local CLI engines</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-val">$0 <span class="accent">/mo</span></div>
+            <div class="metric-label">100% offline · Originals untouched</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FEATURES -->
+      <section class="section" id="features">
+        <div class="container">
+          <div class="section-head">
+            <div class="section-kicker">Everything Right Under Your Cursor</div>
+            <h2>Replace five cluttered tools with one fast radial flick.</h2>
+            <p>
+              SliceRing reads your Windows File Explorer or Desktop selection via native Shell COM and shows only the
+              actions that fit your exact files — sorted automatically by what you use most.
+            </p>
           </div>
 
-          <div class="wheel-svg-wrap">
-            <svg id="demoWheel" viewBox="0 0 460 460" role="img" aria-label="Interactive SliceRing radial wheel preview"></svg>
-          </div>
+          <div class="features-grid">
+            <article class="feature-card">
+              <div class="feature-icon-row">
+                <span class="feature-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3v6"/><path d="M19.8 7.5 14.6 10.5"/></svg>
+                </span>
+                <span class="feature-tag">Space · Drag</span>
+              </div>
+              <h3>3 Effortless Triggers &amp; Smart Ordering</h3>
+              <p>Summon the radial ring in Explorer or Desktop without lifting your hands off your workflow.</p>
+              <ul class="feature-bullets">
+                <li>Tap-then-hold <code>Space</code>, hover a slice &amp; release</li>
+                <li>Drag files + tap <code>Space</code> to drop onto any slice</li>
+                <li>Global <code>Ctrl+Alt+Space</code> hotkey + live key recorder</li>
+              </ul>
+            </article>
 
-          <div class="wheel-info">
+            <article class="feature-card">
+              <div class="feature-icon-row">
+                <span class="feature-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                </span>
+                <span class="feature-tag">Exact KB</span>
+              </div>
+              <h3>Live Exact-KB Image Compressor</h3>
+              <p>See the real resulting KB as you slide Quality or Scale — never a rough guess.</p>
+              <ul class="feature-bullets">
+                <li>Live in-memory ImageMagick encode + <strong>Hold to compare</strong></li>
+                <li>Switch <code>WebP</code> / <code>JPG</code> / <code>PNG</code> &amp; scale live</li>
+                <li><strong>Fit Under Target KB</strong> binary-searches max quality</li>
+              </ul>
+            </article>
+
+            <article class="feature-card">
+              <div class="feature-icon-row">
+                <span class="feature-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/></svg>
+                </span>
+                <span class="feature-tag">Video &amp; Audio</span>
+              </div>
+              <h3>Visual Trimmer, Waveform &amp; Partitioning</h3>
+              <p>Precision media slicing without waiting for a heavy video editor to boot up.</p>
+              <ul class="feature-bullets">
+                <li>Dual-handle trimmer with video frames &amp; audio waveform playback</li>
+                <li>Partition into <code>10s</code>, <code>15s</code>, <code>30s</code>, <code>N</code> equal parts + overlap</li>
+                <li>Split on Silence, Stitch clips, Mux A+V &amp; <code>8/25/100 MB</code> Target Size</li>
+              </ul>
+            </article>
+
+            <article class="feature-card">
+              <div class="feature-icon-row">
+                <span class="feature-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+                </span>
+                <span class="feature-tag">300 / 600 DPI</span>
+              </div>
+              <h3>Crisp PDF &amp; Safe Archive Tools</h3>
+              <p>High-DPI anti-aliased Ghostscript rendering and hardened archive extraction.</p>
+              <ul class="feature-bullets">
+                <li>PDF → <code>300 DPI</code> / <code>600 DPI</code> PNG, Split Pages &amp; Merge PDFs</li>
+                <li>ZIP &amp; 7z compression + Extract Here / Folder</li>
+                <li>Zip-Slip path validation &amp; collision auto-renaming</li>
+              </ul>
+            </article>
+
+            <article class="feature-card">
+              <div class="feature-icon-row">
+                <span class="feature-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+                </span>
+                <span class="feature-tag">Zero-Risk</span>
+              </div>
+              <h3>Originals Untouched + Safe Undo</h3>
+              <p>Designed so a misclick can never overwrite or destroy your source files.</p>
+              <ul class="feature-bullets">
+                <li>Auto-numbers collisions (<code>clip_8mb (2).mp4</code>)</li>
+                <li>1-click <strong>Delete last result</strong> deletes only SliceRing outputs</li>
+                <li>Protected-folder guard blocks deleting Desktop/Downloads/roots</li>
+              </ul>
+            </article>
+
+            <article class="feature-card">
+              <div class="feature-icon-row">
+                <span class="feature-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                </span>
+                <span class="feature-tag">JSON Plugins</span>
+              </div>
+              <h3>Custom Action Builder &amp; Profiles</h3>
+              <p>Add your own FFmpeg, ImageMagick, 7z, or PowerShell slices with zero rebuild.</p>
+              <ul class="feature-bullets">
+                <li>Hot-reloads drop-in JSON files in <code>%APPDATA%\SliceRing\plugins\</code></li>
+                <li>Per-folder profiles (e.g. pin Extract &amp; Compress in <code>Downloads</code>)</li>
+                <li>Full headless <code>slicering</code> CLI included for scripts</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- INTERACTIVE THEMES & REAL SCREENSHOTS -->
+      <section class="section" id="studio-look">
+        <div class="container">
+          <div class="showcase-panel">
             <div>
-              <div class="wheel-info-title" id="infoTitle">Hover or click any slice</div>
-              <div class="wheel-info-desc" id="infoDesc">Switch file types above to see how SliceRing adapts automatically.</div>
+              <div class="section-kicker">Light &amp; Dark Themes · Real App Captures</div>
+              <h2 style="margin: 0 0 10px; font-size: clamp(1.55rem, 2.6vw, 2.08rem); font-weight: 800; letter-spacing: -0.03em;">
+                Switch light &amp; dark themes — inspect every screen live.
+              </h2>
+              <p style="margin: 0; color: var(--ink-muted); font-size: 0.94rem;">
+                Try the 4 site themes right on this page and browse real captures of SliceRing's Control Center, radial
+                wheel styles, visual trimmer, and Undo toast:
+              </p>
+
+              <div class="control-group-label">1. Site Theme (Light &amp; Dark — switches live)</div>
+              <div class="swatch-grid" id="theme-grid"></div>
+
+              <div class="control-group-label">2. Real SliceRing Windows Screenshots</div>
+              <div class="caption-pills" id="shot-pills"></div>
             </div>
-            <div class="wheel-info-est" id="infoEst">Interactive</div>
-          </div>
-        </div>
-      </div>
-    </section>
 
-    <!-- 3 TRIGGERS -->
-    <section id="triggers">
-      <div class="container">
-        <div class="eyebrow"><span class="dot"></span> Muscle-Memory Speed</div>
-        <h2>Three effortless ways to spin</h2>
-        <div class="grid-3">
-          <div class="card">
-            <div class="card-num">1</div>
-            <h3>Tap &amp; Hold <span class="kbd">Space</span></h3>
-            <p>Select one or more files in Explorer or Desktop, tap then hold Space (130 ms), flick your cursor onto a slice, and release to run instantly.</p>
-          </div>
-          <div class="card">
-            <div class="card-num">2</div>
-            <h3>Drag + Tap <span class="kbd">Space</span></h3>
-            <p>Start dragging files anywhere and tap Space — SliceRing opens directly underneath your cursor so you can drop straight onto any action.</p>
-          </div>
-          <div class="card">
-            <div class="card-num">3</div>
-            <h3>Global Shortcut</h3>
-            <p>Prefer click-to-run? Press <span class="kbd">Ctrl+Alt+Space</span> (or record your own shortcut) to keep the wheel pinned open until you click a slice.</p>
+            <div class="shot-stage">
+              <div class="grade-hud-top">
+                <span class="grade-pill" id="shot-theme-badge">Site · Warm Paper</span>
+                <span class="grade-pill" id="shot-name-badge">View · Control Center</span>
+              </div>
+              <div class="shot-img-wrap">
+                <img id="showcase-shot-img" src="./screenshots/Overview.png" alt="SliceRing — Control Center" />
+              </div>
+              <div class="grade-hud-bottom">
+                <span id="shot-caption-text">Live interactive hero wheel, backend status &amp; one-click Undo.</span>
+                <span style="color: #5eead4; font-weight: 700;">Native WPF ✓</span>
+              </div>
+            </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- SCREENSHOTS -->
-    <section id="screenshots">
-      <div class="container">
-        <div class="eyebrow"><span class="dot"></span> Native WPF • 120Hz Smooth</div>
-        <h2>Real Windows screenshots</h2>
-        <div class="shot-tabs" id="shotTabs">
-          <button class="chip active" data-shot="Overview">Control Center</button>
-          <button class="chip" data-shot="Designs">6 Wheel Themes</button>
-          <button class="chip" data-shot="Wheel_Signal">Neon Orbit Wheel</button>
-          <button class="chip" data-shot="Wheel_Daylight">Frosted Glass Wheel</button>
-          <button class="chip" data-shot="Wheel_Submenu">Presets Submenu</button>
-          <button class="chip" data-shot="Actions">Keep / Hide &amp; Plugins</button>
-          <button class="chip" data-shot="Trim">Visual Trimmer</button>
-          <button class="chip" data-shot="Toast_Done">Toast &amp; Safe Undo</button>
-        </div>
-        <div class="shot-frame">
-          <img id="shotImg" src="screenshots/Overview.png" alt="SliceRing screenshot" />
-          <div class="shot-caption" id="shotCaption">Control Center overview with live interactive hero wheel, backend status, and one-click Undo.</div>
-        </div>
-      </div>
-    </section>
+      <!-- SHORTCUTS & CLI -->
+      <section class="section" id="shortcuts">
+        <div class="container">
+          <div class="section-head">
+            <div class="section-kicker">Keyboard, Mouse &amp; Terminal Speed</div>
+            <h2>One hold in Explorer — or script it from the CLI.</h2>
+            <p>Every trigger, dialog control, and headless CLI flag is built for zero friction.</p>
+          </div>
 
-    <!-- ACTIONS -->
-    <section id="actions">
-      <div class="container">
-        <div class="eyebrow"><span class="dot"></span> Context-Aware Toolkit</div>
-        <h2>35+ built-in actions — plus your own plugins</h2>
-        <div class="shot-tabs" id="actionTabs">
-          <button class="chip active" data-cat="All">All</button>
-          <button class="chip" data-cat="Video">Video</button>
-          <button class="chip" data-cat="Audio">Audio</button>
-          <button class="chip" data-cat="Image">Images</button>
-          <button class="chip" data-cat="PDF">PDF</button>
-          <button class="chip" data-cat="Archive">Archives</button>
-          <button class="chip" data-cat="Utility">Utilities</button>
-        </div>
-        <div class="action-grid" id="actionGrid"></div>
-      </div>
-    </section>
-
-    <!-- SAFETY -->
-    <section id="safety">
-      <div class="container">
-        <div class="eyebrow"><span class="dot"></span> Zero-Risk Architecture</div>
-        <h2>Built to respect your files &amp; privacy</h2>
-        <div class="grid-2">
-          <div class="card">
-            <h3>Originals Are Never Touched</h3>
-            <p>Every output saves cleanly beside your file (or in your custom output directory) with automatic collision numbering like <code>clip_8mb (2).mp4</code>.</p>
-          </div>
-          <div class="card">
-            <h3>One-Click Safe Undo</h3>
-            <p>SliceRing tracks only the exact files it created and includes built-in protected-folder guards so Undo can never remove your originals or user folders.</p>
-          </div>
-          <div class="card">
-            <h3>100% Local &amp; Offline</h3>
-            <p>Powered by local FFmpeg, 7-Zip, ImageMagick, and Ghostscript. Your videos, vocal takes, and PDFs never touch a cloud server.</p>
-          </div>
-          <div class="card">
-            <h3>Zero-Rebuild Custom Plugins</h3>
-            <p>Create custom FFmpeg, ImageMagick, 7-Zip, or PowerShell actions right inside the Control Center — saved to <code>%APPDATA%\SliceRing\plugins\</code> and live immediately.</p>
+          <div class="shortcut-panel">
+            <div class="shortcut-tabs" role="tablist">
+              <button type="button" class="shortcut-tab active" data-tab="triggers">Wheel &amp; Triggers</button>
+              <button type="button" class="shortcut-tab" data-tab="dialogs">Visual Dialogs</button>
+              <button type="button" class="shortcut-tab" data-tab="cli">CLI (slicering)</button>
+            </div>
+            <div class="shortcut-list" id="shortcut-list"></div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- CTA -->
-    <section>
+      <!-- COMPARISON -->
+      <section class="section" id="compare">
+        <div class="container">
+          <div class="section-head">
+            <div class="section-kicker">SliceRing At A Glance</div>
+            <h2>Faster than web converters. Lighter than desktop suites.</h2>
+          </div>
+
+          <div class="table-card">
+            <table class="compare-table">
+              <thead>
+                <tr>
+                  <th>Capability</th>
+                  <th class="col-slicering">SliceRing</th>
+                  <th>Online Converters</th>
+                  <th>Heavy Editors</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Privacy &amp; File Upload Limits</td>
+                  <td class="col-slicering"><span class="check-yes">✓</span> 100% local, zero size caps</td>
+                  <td><span class="check-no">✕</span> Cloud uploads + size limits</td>
+                  <td><span class="check-yes">✓</span> Local</td>
+                </tr>
+                <tr>
+                  <td>Time from Explorer to Output</td>
+                  <td class="col-slicering"><span class="check-yes">✓</span> &lt; 1 second (hold Space)</td>
+                  <td>Upload → wait → download</td>
+                  <td>10–30s app launch</td>
+                </tr>
+                <tr>
+                  <td>Live Exact-KB Image Compression &amp; Auto-Fit</td>
+                  <td class="col-slicering"><span class="check-yes">✓</span> Real bytes + Hold compare</td>
+                  <td>Guessing / re-uploading</td>
+                  <td>Export dialog buried</td>
+                </tr>
+                <tr>
+                  <td>Video/Audio Trim, Partition &amp; Silence Split</td>
+                  <td class="col-slicering"><span class="check-yes">✓</span> Built-in visual dialogs</td>
+                  <td><span class="check-no">✕</span> Separate sites</td>
+                  <td><span class="check-yes">✓</span></td>
+                </tr>
+                <tr>
+                  <td>300 / 600 DPI PDF→PNG + Safe Archive Tools</td>
+                  <td class="col-slicering"><span class="check-yes">✓</span> Ghostscript + Zip-Slip guard</td>
+                  <td>Watermarks / paywalls</td>
+                  <td><span class="check-no">✕</span> Needs extra apps</td>
+                </tr>
+                <tr>
+                  <td>One-Click Safe Undo &amp; Zero-Rebuild Plugins</td>
+                  <td class="col-slicering"><span class="check-yes">✓</span> Built-in JSON plugin builder</td>
+                  <td><span class="check-no">✕</span></td>
+                  <td><span class="check-no">✕</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- RELEASES & BUILD / PRIVACY -->
+      <section class="section" id="releases">
+        <div class="container trust-grid">
+          <div class="trust-card">
+            <div>
+              <div class="section-kicker">Latest Release · <span id="latest-date">Open Source on GitHub</span></div>
+              <h3>SliceRing <span data-latest-version>v1.0.0</span></h3>
+            </div>
+            <ul class="release-notes-list">
+              <li><strong>Live Exact-KB Image Compressor:</strong> Real-time KB readout on Quality/Scale sliders, Hold-to-Compare preview, WebP/JPG/PNG switcher &amp; Target-KB auto-fit.</li>
+              <li><strong>Visual Media Suite:</strong> Dual-handle Video &amp; Audio Trimmer (with waveform + playback), custom Partitioning + overlap, Silence Split, Stitch &amp; Mux A+V.</li>
+              <li><strong>All-in-One Windows Installer:</strong> Bundles FFmpeg, 7-Zip, ImageMagick, Ghostscript &amp; <code>slicering</code> CLI — or grab the portable single-file <code>SliceRing.exe</code>.</li>
+              <li><strong>Hardened File Safety:</strong> Originals never touched, Zip-Slip protection, collision auto-numbering &amp; protected-folder Undo guards.</li>
+            </ul>
+            <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
+              <a
+                data-download-setup
+                href="https://github.com/theshubzworld/SliceRing/releases/latest/download/SliceRing-Setup-1.0.0.exe"
+                class="btn btn-primary btn-sm"
+              >
+                Installer (<span data-latest-version>v1.0.0</span>)
+              </a>
+              <a
+                data-download-portable
+                href="https://github.com/theshubzworld/SliceRing/releases/latest/download/SliceRing.exe"
+                class="btn btn-secondary btn-sm"
+              >
+                Portable EXE
+              </a>
+              <span style="font-family:var(--font-mono); font-size:0.78rem; color:var(--ink-soft); margin-left:auto;">
+                Stars: <strong id="repo-stars" style="color:var(--ink);">—</strong>
+              </span>
+            </div>
+          </div>
+
+          <div class="trust-card">
+            <div>
+              <div class="section-kicker">Privacy &amp; Build From Source</div>
+              <h3>100% local files. Zero telemetry. Build in seconds.</h3>
+            </div>
+            <p style="margin:0; font-size:0.91rem; color:var(--ink-muted);">
+              Your videos, vocals, screenshots, and PDFs never leave your PC. All settings, folder profiles, and custom
+              JSON plugins stay neatly in <code>%APPDATA%\SliceRing\</code>.
+            </p>
+            <pre class="code-block"><code>git clone https://github.com/theshubzworld/SliceRing.git
+cd SliceRing
+dotnet build SliceRing.sln -c Release
+dotnet publish src/SliceRing.App/SliceRing.App.csproj `
+  -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -o dist</code></pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- MORE APPS BY SHUBZ WORLD -->
+      <section class="section" id="more-apps" style="padding-top: 24px;">
+        <div class="container">
+          <div class="section-head" style="margin-bottom: 24px;">
+            <div class="section-kicker">More Apps by Shubz World</div>
+            <h2>Companion Windows creator tools built with the same local-first craft.</h2>
+          </div>
+
+          <div class="more-apps-stack">
+            <!-- ShutDaCut -->
+            <div class="more-app-card">
+              <div class="more-app-left">
+                <img
+                  src="./assets/shutdacut-icon-128.png"
+                  alt="ShutDaCut icon"
+                  class="more-app-icon"
+                  width="64"
+                  height="64"
+                />
+                <div class="more-app-info">
+                  <div class="more-app-title-row">
+                    <h3>ShutDaCut</h3>
+                    <span class="feature-tag">AI Video Studio · Windows 10 / 11</span>
+                    <span class="feature-tag" style="color: var(--emerald);">NVENC + NGX 4K</span>
+                  </div>
+                  <p>
+                    Free, local-first Windows video editor with a 60fps multi-track timeline, Groq Whisper word-synced
+                    lyrics &amp; Hinglish karaoke, Premiere-style Color &amp; WebAudio EQ, 4 Studio Themes, and NVIDIA
+                    NGX 4K upscaling.
+                  </p>
+                  <div class="more-app-pills">
+                    <span>60fps Timeline</span>
+                    <span>Word-Synced Karaoke</span>
+                    <span>NVENC + NGX 4K</span>
+                  </div>
+                </div>
+              </div>
+              <div class="more-app-actions">
+                <a
+                  href="https://theshubzworld.github.io/ShutDaCut/"
+                  target="_blank"
+                  rel="noopener"
+                  class="btn btn-primary btn-sm"
+                >
+                  Visit ShutDaCut Website
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 17 17 7" />
+                    <path d="M7 7h10v10" />
+                  </svg>
+                </a>
+                <a
+                  href="https://github.com/theshubzworld/ShutDaCut"
+                  target="_blank"
+                  rel="noopener"
+                  class="btn btn-secondary btn-sm"
+                >
+                  GitHub Repo
+                </a>
+              </div>
+            </div>
+
+            <!-- Recordme -->
+            <div class="more-app-card">
+              <div class="more-app-left">
+                <img
+                  src="./assets/recordme-icon-128.png"
+                  alt="Recordme icon"
+                  class="more-app-icon"
+                  width="64"
+                  height="64"
+                />
+                <div class="more-app-info">
+                  <div class="more-app-title-row">
+                    <h3>Recordme</h3>
+                    <span class="feature-tag">Screen Recorder &amp; Snip · Windows 10 / 11</span>
+                    <span class="feature-tag" style="color: var(--emerald);">Offline OCR</span>
+                  </div>
+                  <p>
+                    System-tray Windows capture &amp; motion studio. 5 ms freeze-frame screenshots with Win32 auto
+                    window snap, 13-tool Paint Studio, 65 ms offline Windows OCR, and zero-drift 60fps auto-zoom screen
+                    recording.
+                  </p>
+                  <div class="more-app-pills">
+                    <span>Smart Auto-Zoom</span>
+                    <span>13 Paint Tools</span>
+                    <span>65 ms Offline OCR</span>
+                  </div>
+                </div>
+              </div>
+              <div class="more-app-actions">
+                <a
+                  href="https://theshubzworld.github.io/RecordME/"
+                  target="_blank"
+                  rel="noopener"
+                  class="btn btn-primary btn-sm"
+                >
+                  Visit Recordme Website
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 17 17 7" />
+                    <path d="M7 7h10v10" />
+                  </svg>
+                </a>
+                <a
+                  href="https://github.com/theshubzworld/RecordME"
+                  target="_blank"
+                  rel="noopener"
+                  class="btn btn-secondary btn-sm"
+                >
+                  GitHub Repo
+                </a>
+              </div>
+            </div>
+
+            <!-- Owlio -->
+            <div class="more-app-card">
+              <div class="more-app-left">
+                <img
+                  src="./assets/owlio-icon-128.png"
+                  alt="Owlio icon"
+                  class="more-app-icon"
+                  width="64"
+                  height="64"
+                />
+                <div class="more-app-info">
+                  <div class="more-app-title-row">
+                    <h3>Owlio</h3>
+                    <span class="feature-tag">Voice Typing · Windows 10 / 11</span>
+                    <span class="feature-tag" style="color: var(--emerald);">100% Offline</span>
+                  </div>
+                  <p>
+                    Free, offline voice typing companion for any Windows app. Press a shortcut and speak naturally into
+                    VS Code, Slack, Notion, or any text box — powered by local Whisper, Bodhan Flex &amp; Parakeet TDT
+                    across 100+ languages including 27 Indian languages &amp; Hinglish.
+                  </p>
+                  <div class="more-app-pills">
+                    <span>Local CPU &amp; NVIDIA GPU</span>
+                    <span>100+ Languages + Hinglish</span>
+                    <span>No Account Required</span>
+                  </div>
+                </div>
+              </div>
+              <div class="more-app-actions">
+                <a
+                  href="https://theshubzworld.github.io/OwliO/"
+                  target="_blank"
+                  rel="noopener"
+                  class="btn btn-primary btn-sm"
+                >
+                  Visit Owlio Website
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 17 17 7" />
+                    <path d="M7 7h10v10" />
+                  </svg>
+                </a>
+                <a
+                  href="https://github.com/theshubzworld/OwliO"
+                  target="_blank"
+                  rel="noopener"
+                  class="btn btn-secondary btn-sm"
+                >
+                  GitHub Repo
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- BOTTOM CTA -->
+      <section class="section" style="padding-top: 24px;">
+        <div class="container">
+          <div class="cta-banner">
+            <div>
+              <h2>Ready to spin through files in half a second?</h2>
+              <p>Install SliceRing locally on Windows — all 5 engines bundled, zero cloud uploads, originals untouched.</p>
+            </div>
+            <div style="display:flex; gap:12px; flex-wrap:wrap;">
+              <a
+                data-download-setup
+                href="https://github.com/theshubzworld/SliceRing/releases/latest/download/SliceRing-Setup-1.0.0.exe"
+                class="btn btn-primary btn-lg"
+              >
+                Get SliceRing <span data-latest-version>v1.0.0</span>
+              </a>
+              <a
+                href="https://buymeacoffee.com/shubzworld"
+                target="_blank"
+                rel="noopener"
+                class="btn btn-lg"
+                style="background:#ffdd00; color:#181920; border-color:#181920; box-shadow:3px 3px 0 #181920;"
+              >
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M17 8h1a4 4 0 1 1 0 8h-1" />
+                  <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z" />
+                  <line x1="6" y1="2" x2="6" y2="4" />
+                  <line x1="10" y1="2" x2="10" y2="4" />
+                  <line x1="14" y1="2" x2="14" y2="4" />
+                </svg>
+                Buy Me a Coffee
+              </a>
+              <a
+                href="https://github.com/theshubzworld/SliceRing"
+                target="_blank"
+                rel="noopener"
+                class="btn btn-secondary btn-lg"
+                style="background:#1d1f29; color:#fffdf9; border-color:rgba(255,255,255,0.22);"
+              >
+                Star on GitHub
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
       <div class="container">
-        <div class="cta-box">
-          <div class="eyebrow"><span class="dot"></span> Free &amp; Open Source</div>
-          <h2>Ready to spin your workflow?</h2>
-          <p>Grab the all-in-one Windows Installer (all 35+ tools ready out of the box) or the lightweight portable single-file EXE.</p>
-          <div class="hero-cta" style="justify-content:center;">
-            <a class="btn btn-primary" href="https://github.com/theshubzworld/SliceRing/releases/latest/download/SliceRing-Setup-1.0.0.exe">
-              ⬇ Download Installer (v1.0.0)
+        <div class="footer-inner">
+          <div style="display:flex; align-items:center; gap:10px;">
+            <img src="./assets/SliceRing-Icon.png" alt="" width="24" height="24" />
+            <span><strong>SliceRing</strong> · Hold. Spin. Done. · Windows 10 / 11</span>
+          </div>
+          <div class="footer-links">
+            <a href="https://github.com/theshubzworld/SliceRing" target="_blank" rel="noopener">Repository</a>
+            <a href="https://github.com/theshubzworld/SliceRing/releases" target="_blank" rel="noopener">Releases</a>
+            <a href="https://buymeacoffee.com/shubzworld" target="_blank" rel="noopener">Support ☕</a>
+            <a href="https://github.com/theshubzworld/SliceRing/issues" target="_blank" rel="noopener">Report Issue</a>
+          </div>
+        </div>
+
+        <div class="footer-maker">
+          <div class="maker-id">
+            <img
+              src="https://avatars.githubusercontent.com/u/176368083?v=4&s=64"
+              alt="Shubz World"
+              class="maker-avatar"
+              width="28"
+              height="28"
+              loading="lazy"
+            />
+            <span>Built by <strong>Shubz World</strong></span>
+          </div>
+          <div class="maker-socials">
+            <a href="https://buymeacoffee.com/shubzworld" target="_blank" rel="noopener" class="social-pill social-pill-coffee" aria-label="Buy Me a Coffee shubzworld">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M17 8h1a4 4 0 1 1 0 8h-1" />
+                <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z" />
+                <line x1="6" y1="2" x2="6" y2="4" />
+                <line x1="10" y1="2" x2="10" y2="4" />
+                <line x1="14" y1="2" x2="14" y2="4" />
+              </svg>
+              Buy Me a Coffee
             </a>
-            <a class="btn btn-secondary" href="https://github.com/theshubzworld/SliceRing/releases/latest/download/SliceRing.exe">
-              Portable SliceRing.exe
+            <a href="https://theinstadna.com" target="_blank" rel="noopener" class="social-pill" aria-label="Website theinstadna.com">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10" />
+                <line x1="2" y1="12" x2="22" y2="12" />
+                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+              </svg>
+              theinstadna.com
+            </a>
+            <a href="https://github.com/theshubzworld" target="_blank" rel="noopener" class="social-pill" aria-label="GitHub @theshubzworld">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55v-1.94c-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.07.78 2.15v3.19c0 .31.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z" />
+              </svg>
+              @theshubzworld
+            </a>
+            <a href="https://instagram.com/theinstadna" target="_blank" rel="noopener" class="social-pill" aria-label="Instagram @theinstadna">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+              </svg>
+              @theinstadna
+            </a>
+            <a href="https://instagram.com/shubz.ai.labs" target="_blank" rel="noopener" class="social-pill" aria-label="Instagram @shubz.ai.labs">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+              </svg>
+              @shubz.ai.labs
             </a>
           </div>
-          <div class="code-snippet"># Optional local tools (auto-detected by SliceRing):
-winget install --id Gyan.FFmpeg
-winget install --id 7zip.7zip
-winget install --id ImageMagick.ImageMagick</div>
         </div>
       </div>
-    </section>
-  </main>
+    </footer>
 
-  <footer>
-    <div class="container footer-inner">
-      <div><strong>SliceRing</strong> — Hold. Spin. Done. Built by <a href="https://github.com/theshubzworld" style="color:var(--accent)">@theshubzworld</a></div>
-      <div class="footer-links">
-        <a href="https://github.com/theshubzworld/SliceRing" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://github.com/theshubzworld/SliceRing/releases" target="_blank" rel="noopener">Releases</a>
-        <a href="https://theshubzworld.github.io/ShutDaCut/" target="_blank" rel="noopener">ShutDaCut</a>
-        <a href="https://theshubzworld.github.io/RecordME/" target="_blank" rel="noopener">RecordME</a>
-        <a href="https://theshubzworld.github.io/OwliO/" target="_blank" rel="noopener">OwliO</a>
-      </div>
-    </div>
-  </footer>
-
-  <script>
-    const FILE_DATA = {
-      mp4: {
-        badge: "MP4",
-        name: "demo_clip.mp4",
-        slices: [
-          { label: "Compress", desc: "H.264/AAC presets (Small, Balanced, High)", est: "~55% size", color: "#5eead4" },
-          { label: "Target MB", desc: "Auto-compute exact bitrate for 8 MB, 25 MB, or 100 MB", est: "≤ 8 MB", color: "#38bdf8" },
-          { label: "Trim", desc: "Visual dual-handle trimmer with live video frame preview", est: "Lossless", color: "#a78bfa" },
-          { label: "Partition", desc: "Split into 10s, 15s, 30s, 60s or custom overlapping chunks", est: "Multi-clip", color: "#fbbf24" },
-          { label: "To GIF", desc: "Two-pass crisp animated GIF with optimized palette", est: "15 fps", color: "#f472b6" },
-          { label: "To MP3", desc: "Extract clean studio-quality MP3 audio track", est: "192 kbps", color: "#34d399" }
-        ]
-      },
-      wav: {
-        badge: "WAV",
-        name: "vocal_take.wav",
-        slices: [
-          { label: "Trim Audio", desc: "Visual waveform trimmer with built-in selection playback", est: "Waveform", color: "#5eead4" },
-          { label: "Partition", desc: "Slice into 10s / 15s / 30s / custom clips with overlap", est: "N parts", color: "#a78bfa" },
-          { label: "Silence Split", desc: "Automatically detect pauses and export clean phrases", est: "Auto-cut", color: "#38bdf8" },
-          { label: "To MP3", desc: "Fast VBR MP3 export via FFmpeg libmp3lame", est: "~12% size", color: "#34d399" },
-          { label: "Normalize", desc: "EBU R128 broadcast loudness normalization", est: "-14 LUFS", color: "#fbbf24" },
-          { label: "Zip", desc: "Create collision-safe ZIP archive beside original", est: "Instant", color: "#f472b6" }
-        ]
-      },
-      pdf: {
-        badge: "PDF",
-        name: "deck_final.pdf",
-        slices: [
-          { label: "To PNG", desc: "Render every page as crisp 300 or 600 DPI anti-aliased PNG", est: "600 DPI", color: "#5eead4" },
-          { label: "Compress", desc: "Ghostscript presets: Screen (72), Ebook (150), Print (300)", est: "~45% size", color: "#38bdf8" },
-          { label: "Split Pages", desc: "Burst every page into its own clean PDF file", est: "1/page", color: "#fbbf24" },
-          { label: "Merge PDFs", desc: "Combine multiple selected PDFs into a single document", est: "2+ files", color: "#a78bfa" },
-          { label: "Zip", desc: "Bundle PDFs into a ZIP archive without modifying originals", est: "Built-in", color: "#34d399" },
-          { label: "Copy Path", desc: "Copy full quoted path straight to your clipboard", est: "Instant", color: "#f472b6" }
-        ]
-      },
-      png: {
-        badge: "PNG",
-        name: "hero_shot.png",
-        slices: [
-          { label: "To WebP", desc: "Convert to ultra-light WebP for instant web delivery", est: "~28% size", color: "#5eead4" },
-          { label: "Compress", desc: "Quality-tuned optimization (Web, Balanced, High)", est: "~40% size", color: "#38bdf8" },
-          { label: "Resize", desc: "Scale cleanly to 50%, 1080px, or 1920px width", est: "Aspect lock", color: "#34d399" },
-          { label: "To ICO", desc: "Export multi-resolution Windows icon", est: "16–256px", color: "#fbbf24" },
-          { label: "Strip EXIF", desc: "Remove camera GPS & private metadata cleanly", est: "Private", color: "#a78bfa" },
-          { label: "Zip", desc: "Archive selected images into a clean ZIP", est: "Built-in", color: "#f472b6" }
-        ]
-      },
-      zip: {
-        badge: "ZIP",
-        name: "assets_pack.zip",
-        slices: [
-          { label: "Extract Folder", desc: "Extract safely into a dedicated auto-numbered subfolder", est: "Zip-Slip safe", color: "#5eead4" },
-          { label: "Extract Here", desc: "Extract beside archive with collision auto-rename & safe Undo", est: "Auto-rename", color: "#38bdf8" },
-          { label: "7z Archive", desc: "Re-pack into ultra-compact 7-Zip archive", est: "Max ratio", color: "#a78bfa" },
-          { label: "Copy Path", desc: "Copy full path to clipboard", est: "Instant", color: "#34d399" },
-          { label: "Show Folder", desc: "Reveal selected file in Windows File Explorer", est: "Explorer", color: "#fbbf24" },
-          { label: "Zip Copy", desc: "Bundle multiple archives together", est: "Built-in", color: "#f472b6" }
-        ]
-      }
-    };
-
-    const THEMES = {
-      neon:    { ringBg: "#0d121a", slice: "#161f2d", sliceStroke: "#2b384d", hover: "#16a394", hoverStroke: "#99f6e4", text: "#e2e8f0", hoverText: "#041618", hub: "#0b0f17", hubStroke: "#5eead4", accent: "#5eead4" },
-      frosted: { ringBg: "#e8eef6", slice: "#f8fafc", sliceStroke: "#cbd5e1", hover: "#0f766e", hoverStroke: "#5eead4", text: "#0f172a", hoverText: "#ffffff", hub: "#ffffff", hubStroke: "#0d9488", accent: "#0d9488" },
-      sunset:  { ringBg: "#170e14", slice: "#261621", sliceStroke: "#4a2a3f", hover: "#ea580c", hoverStroke: "#fdba74", text: "#fef2f2", hoverText: "#1a0a04", hub: "#120a10", hubStroke: "#fb923c", accent: "#fb923c" }
-    };
-
-    let curType = "mp4";
-    let curTheme = "neon";
-    let hoveredIdx = 0;
-
-    function sectorPath(cx, cy, rIn, rOut, a0, a1) {
-      const rad = d => d * Math.PI / 180;
-      const x1 = cx + rOut * Math.cos(rad(a0)), y1 = cy + rOut * Math.sin(rad(a0));
-      const x2 = cx + rOut * Math.cos(rad(a1)), y2 = cy + rOut * Math.sin(rad(a1));
-      const x3 = cx + rIn  * Math.cos(rad(a1)), y3 = cy + rIn  * Math.sin(rad(a1));
-      const x4 = cx + rIn  * Math.cos(rad(a0)), y4 = cy + rIn  * Math.sin(rad(a0));
-      return `M ${x1.toFixed(1)} ${y1.toFixed(1)} A ${rOut} ${rOut} 0 0 1 ${x2.toFixed(1)} ${y2.toFixed(1)} L ${x3.toFixed(1)} ${y3.toFixed(1)} A ${rIn} ${rIn} 0 0 0 ${x4.toFixed(1)} ${y4.toFixed(1)} Z`;
-    }
-
-    function renderWheel() {
-      const svg = document.getElementById("demoWheel");
-      const data = FILE_DATA[curType];
-      const t = THEMES[curTheme];
-      const cx = 230, cy = 230, rOut = 192, rIn = 82, hubR = 66, gap = 4.6;
-      let html = `<circle cx="${cx}" cy="${cy}" r="${rOut + 12}" fill="${t.ringBg}" stroke="${t.sliceStroke}" stroke-width="1.5"/>`;
-
-      data.slices.forEach((s, i) => {
-        const a0 = -120 + i * 60 + gap / 2;
-        const a1 = -120 + (i + 1) * 60 - gap / 2;
-        const mid = ((a0 + a1) / 2) * Math.PI / 180;
-        const active = i === hoveredIdx;
-        const lift = active ? 9 : 0;
-        const scx = cx + lift * Math.cos(mid);
-        const scy = cy + lift * Math.sin(mid);
-        const d = sectorPath(scx, scy, rIn, rOut, a0, a1);
-        const tx = scx + ((rIn + rOut) / 2) * Math.cos(mid);
-        const ty = scy + ((rIn + rOut) / 2) * Math.sin(mid) + 5;
-
-        html += `
-          <g class="slice-group" data-idx="${i}">
-            <path d="${d}" fill="${active ? t.hover : t.slice}" stroke="${active ? t.hoverStroke : t.sliceStroke}" stroke-width="${active ? 2 : 1.2}"/>
-            <text x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" text-anchor="middle" font-size="14" font-weight="${active ? 700 : 600}" fill="${active ? t.hoverText : t.text}">${s.label}</text>
-          </g>`;
-      });
-
-      html += `
-        <circle cx="${cx}" cy="${cy}" r="${hubR}" fill="${t.hub}" stroke="${t.hubStroke}" stroke-width="2.2"/>
-        <text x="${cx}" y="${cy - 18}" text-anchor="middle" font-size="11" font-weight="700" fill="${t.accent}">${data.badge}</text>
-        <text x="${cx}" y="${cy + 5}" text-anchor="middle" font-size="13.5" font-weight="700" fill="${t.text}">${data.name}</text>
-        <text x="${cx}" y="${cy + 25}" text-anchor="middle" font-size="10.5" fill="#94a3b8">Hold Space</text>
-      `;
-
-      svg.innerHTML = html;
-
-      svg.querySelectorAll(".slice-group").forEach(g => {
-        const idx = Number(g.dataset.idx);
-        const activate = () => {
-          hoveredIdx = idx;
-          renderWheel();
-        };
-        g.addEventListener("mouseenter", activate);
-        g.addEventListener("click", activate);
-      });
-
-      const cur = data.slices[hoveredIdx] || data.slices[0];
-      document.getElementById("infoTitle").textContent = `${cur.label}  •  ${data.name}`;
-      document.getElementById("infoDesc").textContent = cur.desc;
-      document.getElementById("infoEst").textContent = cur.est;
-    }
-
-    document.getElementById("fileTypeChips").addEventListener("click", e => {
-      if (!e.target.matches(".chip")) return;
-      document.querySelectorAll("#fileTypeChips .chip").forEach(c => c.classList.remove("active"));
-      e.target.classList.add("active");
-      curType = e.target.dataset.type;
-      hoveredIdx = 0;
-      renderWheel();
-    });
-
-    document.getElementById("themeChips").addEventListener("click", e => {
-      if (!e.target.matches(".chip")) return;
-      document.querySelectorAll("#themeChips .chip").forEach(c => c.classList.remove("active"));
-      e.target.classList.add("active");
-      curTheme = e.target.dataset.theme;
-      renderWheel();
-    });
-
-    renderWheel();
-
-    // SCREENSHOT TABS
-    const SHOTS = {
-      Overview: "Control Center overview with live interactive hero wheel, backend status, and one-click Undo.",
-      Designs: "Six built-in themes (Neon Orbit, Frosted Glass, Cyber Glow, Emerald Pulse, Sunset Ember, Minimal Mono) with live scale & motion controls.",
-      Wheel_Signal: "Single-wheel Neon Orbit design with crisp hover preview and zero click-through.",
-      Wheel_Daylight: "High-contrast Frosted Glass theme crafted for bright desktop wallpapers.",
-      Wheel_Submenu: "Clean contextual presets panel with size estimates (never two overlapping wheels).",
-      Actions: "Toggle any of the 35+ actions or create zero-rebuild custom JSON plugins.",
-      Trim: "Visual dual-handle trimmer with live video frame scrubbing and audio waveform + selection playback.",
-      Toast_Done: "Non-intrusive progress and completion toast with Open, Show in folder, and safe one-click Undo."
-    };
-    document.getElementById("shotTabs").addEventListener("click", e => {
-      if (!e.target.matches(".chip")) return;
-      document.querySelectorAll("#shotTabs .chip").forEach(c => c.classList.remove("active"));
-      e.target.classList.add("active");
-      const k = e.target.dataset.shot;
-      document.getElementById("shotImg").src = `screenshots/${k}.png`;
-      document.getElementById("shotCaption").textContent = SHOTS[k];
-    });
-
-    // ACTION EXPLORER
-    const ACTIONS = [
-      { name: "Compress Video", cat: "Video", desc: "H.264/AAC Small, Balanced, and High quality presets." },
-      { name: "Target Size (8/25/100 MB)", cat: "Video", desc: "Auto-calculates exact video bitrate to hit strict chat/email limits." },
-      { name: "Visual Video Trimmer", cat: "Video", desc: "Dual-handle slider with live frame preview and lossless cutting." },
-      { name: "Partition Video", cat: "Video", desc: "Split into 10s, 15s, 30s, 60s, N equal parts, or custom overlap." },
-      { name: "First / Last Frame PNG", cat: "Video", desc: "Extract exact first or last video frame as a lossless PNG." },
-      { name: "Video to GIF & Resize", cat: "Video", desc: "Palette-optimized GIFs plus 1080p / 720p / 480p scaling." },
-      { name: "Stitch Video Clips", cat: "Video", desc: "Concatenate multiple clips in natural filename order." },
-      { name: "Visual Audio Trimmer", cat: "Audio", desc: "Rendered FFmpeg waveform with built-in Play Selection preview." },
-      { name: "Partition Audio", cat: "Audio", desc: "Slice MP3/WAV/FLAC into fixed seconds, equal parts, or overlapping segments." },
-      { name: "Split on Silence", cat: "Audio", desc: "Detect silent pauses and export individual vocal or podcast phrases." },
-      { name: "Convert & Normalize Audio", cat: "Audio", desc: "Convert between MP3, WAV, FLAC, M4A or normalize to EBU R128." },
-      { name: "Combine Video + Audio", cat: "Audio", desc: "Select a video and an audio file together to mux cleanly." },
-      { name: "Live Image Compressor (Exact KB)", cat: "Image", desc: "Real-time exact KB readout on quality/scale sliders, Before/After preview, WebP/JPG/PNG switch & Target-KB auto-fit." },
-      { name: "Convert Images", cat: "Image", desc: "Instant PNG, JPG, WebP, and multi-size ICO conversion." },
-      { name: "Compress & Resize Images", cat: "Image", desc: "Web/Balanced/High compression plus 50%, 1080px, and 1920px scaling." },
-      { name: "Strip EXIF Metadata", cat: "Image", desc: "Scrub GPS location and camera metadata before sharing." },
-      { name: "PDF to High-DPI PNG", cat: "PDF", desc: "Render sharp, anti-aliased 300 DPI or 600 DPI PNG pages." },
-      { name: "Compress / Split / Merge PDF", cat: "PDF", desc: "Ghostscript compression tiers, per-page split, and multi-PDF merge." },
-      { name: "Zip & 7z Archive", cat: "Archive", desc: "Create ZIP or high-ratio 7z archives without touching originals." },
-      { name: "Safe Extract Here / Folder", cat: "Archive", desc: "Zip-Slip protected extraction with collision auto-rename & Undo." },
-      { name: "Custom Action Builder", cat: "Utility", desc: "Create custom FFmpeg, ImageMagick, 7z, or PowerShell wheel slices live." }
-    ];
-
-    function renderActions(cat) {
-      const grid = document.getElementById("actionGrid");
-      const list = cat === "All" ? ACTIONS : ACTIONS.filter(a => a.cat === cat);
-      grid.innerHTML = list.map(a => `
-        <div class="action-card">
-          <div class="action-top">
-            <div class="action-name">${a.name}</div>
-            <span class="action-tag">${a.cat}</span>
-          </div>
-          <div class="action-desc">${a.desc}</div>
-        </div>
-      `).join("");
-    }
-    document.getElementById("actionTabs").addEventListener("click", e => {
-      if (!e.target.matches(".chip")) return;
-      document.querySelectorAll("#actionTabs .chip").forEach(c => c.classList.remove("active"));
-      e.target.classList.add("active");
-      renderActions(e.target.dataset.cat);
-    });
-    renderActions("All");
-  </script>
-</body>
+    <script src="./app.js?v=2"></script>
+  </body>
 </html>
