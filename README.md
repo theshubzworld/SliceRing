@@ -15,15 +15,15 @@
 [![100% Local](https://img.shields.io/badge/Privacy-100%25%20Local%20%26%20Offline-0F172A?style=for-the-badge&logoColor=5EEAD4)](#safety-first-by-design)
 
 <p>
-  <a href="https://github.com/theshubzworld/SliceRing/releases/latest/download/SliceRing.exe"><b>Download SliceRing.exe</b></a>
+  <a href="https://github.com/theshubzworld/SliceRing/releases/latest/download/SliceRing-Setup-1.0.0.exe"><b>Download Installer (All-in-One)</b></a>
+  &nbsp;•&nbsp;
+  <a href="https://github.com/theshubzworld/SliceRing/releases/latest/download/SliceRing.exe"><b>Portable EXE</b></a>
   &nbsp;•&nbsp;
   <a href="https://theshubzworld.github.io/SliceRing/"><b>Interactive Website</b></a>
   &nbsp;•&nbsp;
   <a href="#built-in-actions"><b>35+ Actions</b></a>
   &nbsp;•&nbsp;
   <a href="#screenshots"><b>Screenshots</b></a>
-  &nbsp;•&nbsp;
-  <a href="#cli-usage"><b>CLI</b></a>
 </p>
 
 </div>
@@ -92,9 +92,12 @@ SliceRing ships with **35+ context-aware actions** that automatically filter to 
 
 ## Quick Start
 
-1. Download the standalone **`SliceRing.exe`** from [**Latest Releases**](https://github.com/theshubzworld/SliceRing/releases/latest).
-2. Double-click **`SliceRing.exe`** — no installer required.
-3. Optional local CLI tools unlock extra formats (SliceRing auto-detects them from `PATH`, standard Windows folders, or a local `backends/` folder beside `SliceRing.exe`):
+Choose either download from [**Latest Releases**](https://github.com/theshubzworld/SliceRing/releases/latest):
+
+1. **Windows Installer — `SliceRing-Setup-1.0.0.exe` (Recommended):**
+   - Full all-in-one setup wizard with Start Menu & optional Desktop shortcuts, *Start with Windows*, **`slicering` CLI** on `PATH`, and **bundled FFmpeg, 7-Zip, ImageMagick & Ghostscript** so all 35+ actions work out of the box.
+2. **Portable Single-File — `SliceRing.exe`:**
+   - Zero install — double-click and run directly. Auto-detects any local FFmpeg, 7-Zip, ImageMagick, or Ghostscript installed on your system (or install via `winget`):
    ```powershell
    winget install --id Gyan.FFmpeg
    winget install --id 7zip.7zip

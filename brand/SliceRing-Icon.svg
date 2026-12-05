@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="tealSlice" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#CCFBF1"/>
+      <stop offset="40%" stop-color="#5EEAD4"/>
+      <stop offset="100%" stop-color="#0D9488"/>
+    </linearGradient>
+    <linearGradient id="slateLight" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#475569"/>
+      <stop offset="100%" stop-color="#1E293B"/>
+    </linearGradient>
+    <linearGradient id="slateDark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#334155"/>
+      <stop offset="100%" stop-color="#141C2B"/>
+    </linearGradient>
+    <filter id="tealGlow" x="-35%" y="-35%" width="170%" height="170%">
+      <feGaussianBlur stdDeviation="20" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="dotGlow" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="16" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <circle cx="492" cy="532" r="434" fill="#0A0E15" fill-opacity="0.92" stroke="#334155" stroke-width="6"/><circle cx="492" cy="532" r="178" fill="#090D14" stroke="#1E293B" stroke-width="5"/><path d="M 144.10,303.91 A 416,416 0 0 1 468.42,116.67 L 480.77,334.32 A 198,198 0 0 0 326.42,423.44 Z" fill="url(#slateLight)" stroke="#64748B" stroke-width="6" stroke-linejoin="round"/><path d="M 541.58,71.64 A 416,416 0 0 1 865.90,258.88 L 683.58,378.40 A 198,198 0 0 0 529.23,289.29 Z" fill="url(#tealSlice)" stroke="#CCFBF1" stroke-width="10" stroke-linejoin="round" filter="url(#tealGlow)"/><path d="M 863.48,344.76 A 416,416 0 0 1 863.48,719.24 L 668.81,621.12 A 198,198 0 0 0 668.81,442.88 Z" fill="url(#slateLight)" stroke="#64748B" stroke-width="6" stroke-linejoin="round"/><path d="M 839.90,760.09 A 416,416 0 0 1 515.58,947.33 L 503.23,729.68 A 198,198 0 0 0 657.58,640.56 Z" fill="url(#slateDark)" stroke="#64748B" stroke-width="6" stroke-linejoin="round"/><path d="M 468.42,947.33 A 416,416 0 0 1 144.10,760.09 L 326.42,640.56 A 198,198 0 0 0 480.77,729.68 Z" fill="url(#slateLight)" stroke="#64748B" stroke-width="6" stroke-linejoin="round"/><path d="M 120.52,719.24 A 416,416 0 0 1 120.52,344.76 L 315.19,442.88 A 198,198 0 0 0 315.19,621.12 Z" fill="url(#slateDark)" stroke="#64748B" stroke-width="6" stroke-linejoin="round"/><circle cx="492" cy="532" r="42" fill="#5EEAD4" filter="url(#dotGlow)"/><circle cx="492" cy="532" r="22" fill="#CCFBF1"/>
+</svg>

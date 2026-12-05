@@ -8,7 +8,7 @@
 #define MyCliExeName "slicering.exe"
 
 [Setup]
-AppId={{7E8F3B91-4D2C-4E1A-9A77-2026F11E591N}
+AppId={{7E8F3B91-4D2C-4E1A-9A77-2026511CE910}
 AppName={#MyAppName}
 AppVersion={#MyAppVersion}
 AppVerName={#MyAppName} {#MyAppVersion}
@@ -33,6 +33,7 @@ LicenseFile=..\THIRD_PARTY_NOTICES.md
 Name: "english"; MessagesFile: "compiler:Default.isl"
 
 [Tasks]
+Name: "desktopicon"; Description: "Create a desktop shortcut"; GroupDescription: "Additional options:"
 Name: "startup"; Description: "Start SliceRing automatically with Windows"; GroupDescription: "Additional options:"
 Name: "addpath"; Description: "Add 'slicering' CLI to user PATH"; GroupDescription: "Additional options:"
 
@@ -49,6 +50,7 @@ Source: "..\dist\backends\*"; DestDir: "{app}\backends"; Flags: ignoreversion re
 [Icons]
 Name: "{group}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"; Comment: "SliceRing — Hold. Spin. Done."
 Name: "{group}\Uninstall {#MyAppName}"; Filename: "{uninstallexe}"
+Name: "{autodesktop}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"; Comment: "SliceRing — Hold. Spin. Done."; Tasks: desktopicon
 
 [Registry]
 Root: HKCU; Subkey: "Software\Microsoft\Windows\CurrentVersion\Run"; ValueType: string; ValueName: "SliceRing"; ValueData: """{app}\{#MyAppExeName}"" --minimized"; Flags: uninsdeletevalue; Tasks: startup
