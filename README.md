@@ -178,6 +178,28 @@ Found a bug or have an idea? [Open an issue](https://github.com/theshubzworld/Sl
 <table>
   <tr>
     <td align="center" width="52">
+      <a href="https://theshubzworld.github.io/InstaGrab-iOS/">
+        <img src="docs/assets/instagrab-icon-128.png" width="36" height="36" alt="InstaGrab" />
+      </a>
+    </td>
+    <td>
+      <strong><a href="https://theshubzworld.github.io/InstaGrab-iOS/">InstaGrab</a></strong> &nbsp;·&nbsp; <a href="https://theshubzworld.github.io/InstaGrab-iOS/">Website</a> &nbsp;·&nbsp; <a href="https://github.com/theshubzworld/InstaGrab-iOS">GitHub</a><br />
+      <sub>Native SwiftUI iPhone app &amp; Share Extension — Quick Grab authorized Instagram Reels, photos &amp; carousels straight to an offline Library and add-only Photos.</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="52">
+      <a href="https://theshubzworld.github.io/Reword-iOS/">
+        <img src="docs/assets/reword-icon-128.png" width="36" height="36" alt="Reword" />
+      </a>
+    </td>
+    <td>
+      <strong><a href="https://theshubzworld.github.io/Reword-iOS/">Reword</a></strong> &nbsp;·&nbsp; <a href="https://theshubzworld.github.io/Reword-iOS/">Website</a> &nbsp;·&nbsp; <a href="https://github.com/theshubzworld/Reword-iOS">GitHub</a><br />
+      <sub>Type. Fix. Humanize. Reply. Full daily QWERTY iPhone AI keyboard with 20 writing actions, 4 studio themes, voice notes &amp; 9 BYOK AI providers.</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="52">
       <a href="https://theshubzworld.github.io/ShutDaCut/">
         <img src="docs/assets/shutdacut-icon-128.png" width="36" height="36" alt="ShutDaCut" />
       </a>
